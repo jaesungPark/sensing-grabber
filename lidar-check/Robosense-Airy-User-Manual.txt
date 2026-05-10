@@ -1,0 +1,2677 @@
+Version 1.0
+
+Airy User Guide
+
+Change Log
+Version
+
+Revision Date
+
+Description
+
+0.1
+
+2024/10/19
+
+Initial release
+
+0.2
+
+2024/11/08
+
+Detailed Structure Description and Data Packet Format,
+etc.
+
+1
+
+Airy User Guide
+
+Reading Prompt
+Symbolic Instructions
+Warning: The usage process should be strictly followed, otherwise it may lead
+to potential dangerous situations such as minor injuries or property damage.
+Important: The usage process should be observed, otherwise it may cause
+potential harmful situations such as product damage.
+Tip: The usage process should be valued sufficiently to achieve maximum value
+of the product efficiently and smoothly.
+
+Resource Download
+Please click the following link to download the latest product manual, RSview and
+other resources:
+
+More Information
+Manufacturer: Suteng Innovation Technology Co., Ltd. (RoboSense).
+Website: https://www.robosense.ai/en
+Technical Support: support@robosense.cn
+Address: Building 9, Block 2, Zhongguan Honghualing Industry Southern District,
+1213 Liuxian Avenue, Taoyuan Street, Nanshan District, Shenzhen, China
+Phone: +86-0755-86325830
+Email: service@robosense.cn
+Working Hours: Monday to Friday, 9:00 AM to 6:00 PM (GMT/UTC +8)
+
+2
+
+Airy User Guide
+
+Content
+Change Log ....................................................................................................................1
+Reading Prompt ............................................................................................................. 2
+Content ...........................................................................................................................3
+1 Safety Notices ............................................................................................................. 5
+1.1 Legal Statement ................................................................................................ 5
+1.2 User Guidelines .................................................................................................5
+1.3 Illegal Operation ............................................................................................... 5
+1.4 Requirements for Operating Personnel .............................................................6
+1.5 Work Safety and Special Hazards .....................................................................6
+2 Product Description .................................................................................................... 8
+2.1 Product Overview ............................................................................................. 8
+2.2 Product Structure .............................................................................................. 8
+2.3 FOV Distribution .............................................................................................. 9
+2.4 Specifications ..................................................................................................10
+2.5 Product Principle .............................................................................................11
+2.5.1 Coordinate Mapping ............................................................................. 11
+2.5.2 Reflectivity Interpretation ..................................................................... 11
+2.5.3 Return Modes ........................................................................................11
+2.5.4 Phase Locking .......................................................................................12
+2.5.5 Time Synchronization Method ..............................................................13
+3 Product Installation ................................................................................................... 17
+3.1 Accessory Description .................................................................................... 17
+3.2 Mechanical Installation ...................................................................................17
+3.3 Interface Description .......................................................................................19
+3.3.1 Aviation Plug Interface and Definitions ................................................19
+3.3.2 Interface Cable ......................................................................................21
+3.3.3 Power Interface ..................................................................................... 22
+3.3.4 RJ45 Ethernet Port ................................................................................ 22
+3.3.5 GPS Sync Interface ...............................................................................22
+3.4 Quick Connection ........................................................................................... 22
+4 Product Usage ........................................................................................................... 25
+4.1 Product Coordinate System ............................................................................ 25
+4.2 Web UI Usage ................................................................................................. 25
+4.2.1 Web UI Functions ................................................................................. 25
+3
+
+Airy User Guide
+
+4.2.2 Accessing the Web UI Interface ............................................................25
+4.2.3 Using the Web UI Interface .................................................................. 26
+4.3 RSView Usage ................................................................................................ 26
+4.3.1 Software Functions ............................................................................... 26
+4.3.2 Installing RSView ................................................................................. 27
+4.3.3 Using RSView .......................................................................................27
+4.4 Communication Protocols ...............................................................................27
+4.4.1 MSOP and DIFOP Data Protocol ......................................................... 27
+4.4.2 Main Data Stream Output Protocol (MSOP) ........................................28
+4.4.3 Device Info Output Protocol (DIFOP) ..................................................31
+5 Product Maintenance ................................................................................................ 34
+5.1 Transportation and Logistics ...........................................................................34
+5.2 Storage ............................................................................................................ 34
+5.3 Product Cleaning .............................................................................................34
+5.3.1 Precautions ............................................................................................35
+5.3.2 Required Materials ................................................................................35
+5.3.3 Cleaning Method ...................................................................................35
+6 Fault Diagnosis ......................................................................................................... 36
+7 After-sales Service .................................................................................................... 38
+Appendix A DIFOP Data Definitions .......................................................................... 39
+A.1 Motor Speed（MOT_SPD） .........................................................................39
+A.2 Ethernet（ETH） .......................................................................................... 39
+A.3 Mainboard Firmware Version (TOP_FRM) ...................................................40
+A.4 Baseboard Firmware Version (BOT_FRM) ...................................................40
+A.5 APP Firmware Version (SOF_FRM) ............................................................. 40
+A.6 Motor Firmware Version (MOT_FRM) .........................................................41
+A.7 Product Serial Number（SN） ......................................................................41
+A.8 Time Sync Mode Setting（TIME_SYNC_INFO） ......................................41
+A.9 Time（UTC_TIME） ....................................................................................42
+A.10 Mainboard Total Input Voltage（MAINBOARD_VOLTAGE） ................42
+A.11 Device Input Voltage（MACHINE_VOLTAGE） ..................................... 42
+A.12 Baseboard 12V Voltage（BOTTOMBOARD_VOLTAGE（12V）） ......43
+A.13 Mainboard Transmit Temperature（MAINBOARD_EMIT_TEMP） .......43
+A.14 IMU Calibration Data（IMU_CALIB_DATA） ........................................ 43
+Appendix B Structural Drawings .................................................................................44
+
+4
+
+Airy User Guide
+
+1 Safety Notices
+1.1
+
+Legal Statement
+Unless otherwise stated, all rights (including copyrights, trademarks, patents,
+trade secrets, and other related rights) in RoboSense's products, technologies,
+software, programs, data, and other information (including text, icons,
+photographs, audio, video, graphics, color combinations, layout design, etc.) are
+owned by RoboSense and its licensors.
+No one may use any content contained in this manual in any unauthorized manner
+without the prior written consent of RoboSense.
+The word "RoboSense" and other logos and product and service names are owned
+by RoboSense. If you need to use them for any advertising or displaying purposes,
+you must obtain prior written authorization from RoboSense.
+
+1.2
+
+User Guidelines
+Please use this product in accordance with the following requirements:
+1) Please strictly abide by relevant national laser safety laws and regulations.
+2) Please read this product manual in detail before using the product.
+3) Please use this product only in the relevant field of application.
+4) Please avoid using this product in environments that are explosive, highly
+corrosive, or beyond the IP protection level of the equipment.
+
+1.3
+
+Illegal Operation
+Please use this product in accordance with the regulations, otherwise it may cause
+product damage, property loss, and personal injury. Users are responsible for risk
+arising from unauthorized operations.
+1) Do not disassemble or modify this product (including accompanying
+accessories).
+5
+
+Airy User Guide
+
+2) Non-specified power supply and accompanying accessories are prohibited;
+3) Please avoid abnormal operations such as dropping, colliding, burning, etc.;
+4) If you notice any damage to the appearance of the device (arc protection
+cover), please immediately stop using it.
+5) If you notice any abnormal operation of the product, please immediately stop
+using it and contact RoboSense in a timely manner.
+
+1.4
+
+Requirements for Operating Personnel
+The use of this product requires certain basic professional knowledge and other
+related requirements for operating personnel. Unreasonable operations performed
+by personnel without basic knowledge or training do not constitute a fault of
+RoboSense and may cause damage to equipment and personal property.
+1) Please read the product manual in detail before using the device.
+2) Prohibit illegal operations.
+3) Before working, personnel must undergo training and obtain relevant
+construction qualifications.
+4) Have some basic knowledge of computer data connection, electrical, and so
+on.
+
+1.5
+
+Work Safety and Special Hazards
+To avoid risks of accidents, damage to sensor or violating of your product
+warranty, please read and follow the instructions in this manual carefully before
+operating the product.
+1) Laser Safety: This product meets the following standards for laser products:
+IEC 60825-1:2014.
+
+2) High Temperature Warning: Please pay attention to the overheating sign on
+the LiDAR surface to avoid a hot LiDAR surface that may lead to sensor
+6
+
+Airy User Guide
+
+failure or undesirable consequences.
+
+3) Retain Instructions: The safety and operating instructions should be retained
+for future reference.
+4) Heed Warnings: All warnings on the product and in the operating instructions
+should be adhered to.
+5) Servicing: Except for what’s described in this manual, the sensor has no field
+serviceable parts. For servicing, please contact RoboSense sales or the
+authorized distributors.
+
+7
+
+Airy User Guide
+
+2 Product Description
+2.1
+
+Product Overview
+
+Airy is a new type of short-range 3D LiDAR specifically designed by RoboSense to
+eliminate blind spots. It is primarily used in applications such as robot environment
+perception, autonomous vehicle environment perception, drone mapping, and smart
+cities.
+Airy adopts RoboSense innovative signal processing technology, allowing for a
+minimum detection distance as close as 10 centimeters. With its hemispherical
+ultra-wide field of view design, it can effectively detect various extremely close-range
+obstacles over a large area.
+
+2.2
+
+Product Structure
+
+The structure diagram of Airy is shown in Figure 1.
+
+1
+
+2
+3
+
+4
+
+Figure 1
+
+Product Structure Description
+
+It mainly includes the following components:
+1) Protective Cover
+Both the emitted laser and returned laser need to pass through the specially designed
+8
+
+Airy User Guide
+
+arc-shaped protective cover. Therefore, any obstruction within the laser's field of view
+(FOV) is strictly prohibited.
+2) Aviation Connector
+The LiDAR body is connected to the interface cable via an aviation connector,
+enabling power supply and data transmission functionalities.
+3) Mounting Holes
+Used to support and fix the position and orientation between the LiDAR and the
+bracket, and to enhance installation efficiency and accuracy.
+4) M3 Screw Mounting Holes
+Used to secure the LiDAR to the mounting bracket with M3 screws.
+
+2.3
+
+FOV Distribution
+
+Airy's FOV has a horizontal angular range of 0 to 360 degrees and a vertical angular
+range of 0 to 90 degrees, with an angular interval of approximately 0.947 degrees.
+The 96 lasers are defined as 96 channels, and their corresponding relationship with the
+real vertical angles is shown in Figure 2.
+
+Figure 2
+
+FOV Illustration
+9
+
+Airy User Guide
+
+Airy's design architecture and scanning sequence result in approximately 5ms of point
+cloud unavailability per second, meaning one out of every 10 frames of point cloud
+data has a gap of about 20°. The starting angle of this gap can be configured in mass
+production firmware, allowing users to set it to a position with minimal impact based
+on actual needs. (The trial version does not support configuration, with the gap
+starting angle at 180° in the LiDAR coordinate system).
+
+2.4
+
+Specifications1
+Table 1
+
+Airy Specifications
+
+Specifications
+Number of Channels
+
+96
+
+Horizontal Field
+360°
+of View (FOV)
+
+Laser Wavelength
+
+940 nm
+
+Vertical Field of
+0° ~ 90°
+View (FOV)
+
+Laser Safety Level
+
+Class1Eye-Safe
+
+Horizontal
+Angular
+Resolution
+
+Measurement Range2
+
+100 m(30 m @10% Vertical Angular
+0.947°
+NIST)
+Resolution
+
+Blind Zone
+
+0.1 m
+
+Accuracy
+(Typical)3
+
+1.5 cm (1 σ)
+
+Rotation Speed
+
+600 rpm
+
+Frame Rate
+
+10 Hz
+
+Number of Output Points
+
+860,544 pts/s(Single Return Mode), 1,721,088 pts/s(Dual
+Return Mode)
+
+Ethernet Transmission Rate
+
+100Base-TX
+
+Output Data Protocol
+
+UDP Packets Over Ethernet
+
+Lidar Data Packet Content
+
+Distance, Reflectivity, Timestamp, etc.
+
+Operating Voltage
+
+9 V - 32 V
+
+Product Power Consumption4 8 W(Typical)
+
+0.4°
+
+Dimensions
+
+Diameter 60 mm ×
+Height 63 mm
+
+Operating
+Temperature5
+
+- 40℃ ~ + 60℃
+
+The following data applies only to mass-produced products. Any samples, prototypes, or other
+non-mass-produced versions may not be applicable to these specification data. If you have any questions, please
+contact Robosense.
+2
+The ranging capability is based on a 10% NIST diffuse reflectance target; test results may be affected by
+environmental factors, including but not limited to ambient temperature and light intensity.
+3
+Measurement Accuracy is based on a 50% NIST diffuse reflection target, and the test results are affected by
+environmental factors, including ambient temperature and target distance. The accuracy value applies to most
+channels, but variations may exist between certain channels；
+4
+Device Power Consumption test results are influenced by external environmental factors, including ambient
+temperature, target distance, and target reflectivity;
+5
+Device Operating Temperature may be affected by external environmental factors, including lighting conditions
+10
+1
+
+Airy User Guide
+
+Weight
+
+230g ± 20g (LiDAR Storage
+Body)
+Temperature
+
+Time Synchronization
+
+GPS，PTP & gPTP
+
+Product Model
+
+Airy
+
+2.5
+
+Product Principle
+
+2.5.1
+
+Coordinate Mapping
+
+- 40℃ ~ + 85℃
+
+Protection Level IP67 / IP6K9K
+
+As the LiDAR data packet contains only horizontal rotation angles and distance
+parameters, to present a three-dimensional point cloud, the polar coordinates (angle
+and distance) are transformed into Cartesian coordinates (x, y, z) according to the
+following equations:
+� = � ��� ( �) ��� ( �) + R ��� ( �);
+� = � ��� ( �) ��� ( �) + R ��� ( �);
+� = � ��� ( �) + Z;
+
+where r is the measured distance, ω is the laser's vertical angle, α is the laser's
+horizontal rotation angle, R is the plane radius from the optical center to the origin, Z
+is the height from the optical center to the origin, and x, y, z are the coordinates
+projected onto the Cartesian X, Y, Z axes.
+
+2.5.2
+
+Reflectivity Interpretation
+
+Airy LiDAR provides reflectivity information to characterize the reflectance of
+measured objects. In Airy data, the calibrated reflectivity range is from 1 to 255.
+
+2.5.3
+
+Return Modes
+
+2.5.3.1 Return Modes Principle
+Airy supports multiple return modes, including Strongest Return, Last Return, First
+Return, and Dual Return modes. In the Dual Return mode, detailed information of the
+target object is displayed, and the data volume is twice that of the Single Return
+mode.
+Airy analyzes multiple return values received and outputs the strongest, last, or first
+and airflow variations；
+
+11
+
+Airy User Guide
+
+return value based on user selection, or outputs dual return values. In the Strongest
+Return mode, only the strongest reflected return value is output; in the Last Return
+mode, only the last detected return in the time domain is output.
+
+Figure 3
+
+Dual Return Detection
+
+Note:
+In Dual Return mode, when the laser hits multiple targets, and the distance between
+the targets is greater than 1 meter, the LiDAR can detect two echoes, as shown in
+Figure 3.
+
+2.5.3.2 Return Mode Flags
+The default setting for Airy at the factory is Strongest Return mode. f users need to
+change this setting, they can configure it in the product echo mode parameters on the
+web. In DIFOP, the 300th byte is the flag bit for the return mode. For details, refer to
+Table 2.
+Table 2
+
+Return Mode and Flag Bit Reference Table
+
+DIFOP Offset
+
+1
+
+2.5.4
+
+Flag
+
+Return Mode
+
+00
+
+Double Return
+
+04
+
+Strongest Return
+
+05
+
+Last Return
+
+06
+
+First Return
+
+Phase Locking
+
+Airy's phase locking function allows the device to emit lasers at specific angles when
+the sensor reaches a whole second. Figure 4 illustrates Airy's setup with different
+12
+
+Airy User Guide
+
+phase angles. The red arrows indicate that at the whole second, the sensor rotates to 0°,
+135°, and 270° to emit lasers. Refer to Figure 9 for the coordinate system details.
+
+Figure 4
+
+Airy Phase Lock Setting Illustration
+
+The "Phase Lock" parameter setting is available in the Web interface under Setting >
+Phase Lock Setting. It allows users to set the locked phase angle, which should be an
+integer ranging from 0 to 359. For more details, refer to section 4.2 of the product
+manual.
+
+2.5.5
+
+Time Synchronization Method
+
+Airy supports three time synchronization methods: GPS + PPS, PTP (IEEE 1588 V2
+protocol), and gPTP (IEEE 802.1 AS protocol). Users can configure these settings
+through the Web interface. For more details, refer to section 4.2 of the product
+manual.
+2.5.5.1 GPS Time Synchronization Principle
+The GPS module continuously sends GPRMC data and PPS synchronization pulse
+signals to the product. The PPS synchronization pulse length should be between 20 to
+200 ms, and the GPRMC data must be completed within 500 ms of the
+synchronization pulse. The timing diagram is shown in Figure 5.
+
+13
+
+Airy User Guide
+
+Figure 5
+
+GPS Time Synchronization Timing Diagram
+
+Note:
+To ensure accurate time synchronization, it is recommended to set the PPS pulse width
+between 20 to 200 ms. The completion time of GPRMC is recommended to be within 500
+ms after the rising edge of PPS.
+
+2.5.5.2 GPS Time Synchronization Usage
+The GPS_REC interface of Airy LiDAR adopts the RS232 electrical level protocol.
+Refer to Table 3 for the pin definition.
+Table 3
+Communication
+
+RS232
+
+Product Time Synchronization Pin Definitions
+Receiving Pin Definition
+GPS REC
+
+GPS PULSE
+
+RS232 Receives serial data
+with RS232 electrical level
+standard output from the GPS
+module
+
+Receives positive synchronization pulse
+signal output from the GPS module, with a
+voltage requirement of 3.0 ~ 15.0 V
+
+The external GPS module needs to set the output serial port baud rate to 9600 bps, 8
+data bits, no parity bit, and 1 stop bit. Airy only reads GPRMC-formatted data sent by
+the GPS module. The standard format is as follows:
+$ GPRMC,<1>,<2>,<3>,<4>,<5>,<6>,<7>,<8>,<9>,<10>,<11>,<12> * hh
+<1> UTC time
+<2> Positioning status: A = valid positioning, V = invalid positioning
+<3> Latitude
+14
+
+Airy User Guide
+
+<4> Latitude hemisphere N (Northern Hemisphere) or S (Southern Hemisphere)
+<5> Longitude
+<6> Longitude hemisphere E (Eastern Longitude) or W (Western Longitude)
+<7> Ground speed
+<8> Ground course
+<9> UTC date
+<10> Magnetic declination
+<11> Magnetic declination direction: E (East) or W (West)
+<12> Mode indication (A = Autonomous positioning, D = Differential, E = Estimated,
+N = Data invalid)
+*hh at the end represents the XOR sum of characters from $ to *
+1)
+2)
+3)
+4)
+
+Note:
+The GPS_REC interface specification on the Airy power box is SH1.0-6P female
+connector.
+The interval for sending 1 PPS pulse should be controlled within 1s ± 200 us.
+Time synchronization through GPS_REC is only allowed when the positioning status
+in the GPRMC message is valid (A).
+Airy is compatible with most GPRMC message formats from GPS modules available
+in the market. If any compatibility issues are found during use, please contact
+RoboSense.
+
+2.5.5.3 PTP Synchronization Principle
+PTP (Precision Time Protocol, IEEE 1588V2 protocol) is a time synchronization
+protocol used for high-precision time synchronization between devices. It can also be
+used for frequency synchronization between devices. Compared to various existing
+time synchronization mechanisms, PTP offers the following advantages:
+1) Compared to NTP (Network Time Protocol), PTP can meet higher precision time
+synchronization requirements. NTP generally achieves sub-millisecond level time
+synchronization accuracy, while PTP can reach sub-microsecond level accuracy.
+2) Compared to GPS (Global Positioning System), PTP has lower construction and
+maintenance costs.
+2.5.5.4 gPTP Synchronization Principle
+gPTP (general Precise Time Protocol, IEEE 802.1AS protocol) is a derivative protocol
+15
+
+Airy User Guide
+
+of PTP in Time-Sensitive Networking (TSN). The synchronization mechanism uses
+the same P2P peer delay mechanism as the PTP protocol and adopts Ethernet L2 layer
+communication. Unlike PTP, gPTP requires the use of hardware-based timestamps,
+i.e., hardware timestamps, so the requirements for switches and master clocks are
+more stringent, complying with the IEEE 802.1AS protocol.
+2.5.5.5 PTP/gPTP Wiring Method
+To use PTP/gPTP synchronization, the following preparations are required. Refer to
+section 3.4 of the product manual for connection details:
+1) Select PTP/gPTP mode in the Web interface. See section 4.2 of the product
+manual for details.
+2) PTP Master/gPTP Master time source (plug and play, no additional configuration
+required).
+3) Ethernet switch.
+4) Devices that support PTP/gPTP protocols and need time synchronization.
+1)
+2)
+
+3)
+
+16
+
+Note:
+The PTP Master device is a third-party device and is not included in the RoboSense
+shipment. The user needs to purchase it separately.
+RoboSense products, as Slave devices, only receive time from the Master and do
+not judge the accuracy of the Master's clock source. If there are sudden changes
+in the time when parsing LiDAR point cloud data, please check if the time provided
+by the Master is accurate.
+After LiDAR synchronization, when the Master is disconnected, the time in the
+point cloud data packet will be accumulated based on the LiDAR's internal clock.
+The time will be reset when the LiDAR is powered off and restarted.
+
+Airy User Guide
+
+3 Product Installation
+3.1
+
+Accessory Description
+
+The standard accessories included with Airy LiDAR are listed in Table 4 for
+reference.
+Table 4
+No.
+
+Standard Accessory List
+
+Accessory Name
+
+Specification
+
+Quantity
+
+1
+
+LiDAR
+
+Airy
+
+1
+
+2
+
+Screw Pack
+
+M3*8
+
+3
+
+3
+
+Screw Pack(optional)
+
+M3*12
+
+3
+
+4
+
+Interface Cable(optional)
+
+1.5m
+
+1
+
+5
+
+Power Adapter(optional)
+
+DC12 V × 3.34 A / 40
+W
+
+6
+
+Power Cable(optional)
+
+1.2 m
+
+7
+
+Ethernet Cable(optional)
+
+1.5 m
+
+1
+
+8
+
+Product Packing List and Shipment Inspection
+Report
+
+/
+
+1
+
+For specific requirements, refer to the commercial agreement.
+
+3.2
+
+Mechanical Installation
+
+The structural installation diagram of the LiDAR is shown in Figure 6.
+
+Figure 6
+
+LiDAR Structure Installation Diagram
+17
+
+Airy User Guide
+
+1) Screw Specifications:
+a) GB / T70.1, M3 × 8, hex socket cap head, strength grade 10.9, with
+anti-loosening; Installation Requirements
+b) The flatness of the installation surface should be better than 0.2 mm.
+c) Use 3 M3 screws to install on the base, extending 4 – 5 mm from the
+installation surface. Recommended tightening torque is 13 ±1 kgf.cm.
+d) Use 2 Φ 4 positioning pins on the base for installation alignment, not
+exceeding a height of 4 mm.
+e) When installing the LiDAR, if both the top and bottom of the LiDAR have
+contact surfaces, ensure the distance between the surfaces is greater than the
+height of the LiDAR to avoid compressing it.
+f)
+
+When routing the LiDAR cables, do not make them overly tight (leave an
+installation margin of more than 2 cm) to ensure a degree of slack in the
+cables.
+
+Positioning Pin
+3*M3 Screw Hole
+
+Figure 7
+
+Illustration of the Positioning Pins and Screws on the Bottom of the LiDAR
+
+2) Bracket Stiffness and Strength Requirements:
+a) The fixed bracket needs to have good rigidity for securely mounting the
+LiDAR and maintaining the LiDAR in a stable state under various conditions.
+Therefore, the first-order modal frequency of the LiDAR and its fixed
+bracket should be at least greater than 50 Hz.
+b) The LiDAR will undergo various random vibrations and mechanical shocks
+during use. Under these conditions, the bracket needs to withstand significant
+loads, so it also requires sufficient strength. The bracket material is
+18
+
+Airy User Guide
+
+recommended to be aluminum alloy (thickness above 4 mm) or galvanized
+steel plate (thickness above 2 mm). Strengthening ribs should be added in
+various directions to improve its rigidity and strength as much as possible. It
+is advisable to avoid designing structures with sharp angles, corners less than
+0.3 mm, or notches, which may cause stress concentration. The bracket
+strength needs to be verified through simulation.
+1) Heat Dissipation Requirements:
+a) The bracket material is recommended to be made of aluminum alloy or
+galvanized steel plate with a thermal conductivity greater than 50 W/m·K.
+Some heat dissipation fins should be added to the bracket, with reasonable
+spacing, height, and direction of the fins to increase the heat dissipation area.
+The direction should align with the air convection direction for more
+effective heat dissipation.
+b) Ensure that the LiDAR base or top cover is not covered with non-metallic
+materials to avoid affecting the overall heat dissipation, leading to excessive
+temperature rise of the LiDAR.
+c) If you cannot ensure proper heat dissipation, please communicate with our
+Field Application Engineer (FAE) in advance to determine a suitable cooling
+solution and prevent the radar from overheating, which could affect the
+product's performance or lifespan.
+
+3.3
+
+Interface Description
+
+3.3.1
+
+Aviation Plug Interface and Definitions
+
+The cable aviation plug on the Airy LiDAR side is shown in Figure 8.
+
+19
+
+Airy User Guide
+
+Figure 8
+
+Aviation Plug Interface Pin Numbers
+
+The specific pin definitions of the aviation plug interface on the LiDAR side are
+shown in Table 5.
+Table 5
+
+20
+
+Aviation Plug Interface Pin Definitions
+
+Pin No.
+
+Spec
+
+Signal
+
+1
+
+26AWG
+
+2P(RX+)
+
+2
+
+26AWG
+
+2N(RX-)
+
+3
+
+26AWG
+
+1P(TX+)
+
+4
+
+26AWG
+
+1N(TX-)
+
+5
+
+24AWG
+
+GND
+
+6
+
+26AWG
+
+VIN
+
+7
+
+24AWG
+
+VIN
+
+8
+
+26AWG
+
+GND
+
+9
+
+30AWG
+
+PPS
+
+10
+
+30AWG
+
+SYNC_OUT1
+
+11
+
+30AWG
+
+GPS
+
+Airy User Guide
+
+3.3.2
+
+Interface Cable
+
+The optional accessory Interface cable for Airy is shown in the Figure 9 below:
+
+Figure 9
+
+Interface Cable
+
+For detailed specifications of the interfaces on the Interface cable, please refer to
+Table 6.
+Table 6
+
+Interface cable Interface Specifications
+
+A End No.
+
+Wire Spec
+
+Wire Definition
+
+A End Color
+
+B End
+No.
+
+C End
+No.
+
+D End
+No.
+
+1
+
+26AWG
+
+2P(RX+)
+
+Orange-white 1
+
+-
+
+1
+
+-
+
+2
+
+26AWG
+
+2N(RX-)
+
+Orange 2
+
+-
+
+2
+
+-
+
+3
+
+26AWG
+
+1P(TX+)
+
+Green-white 3
+
+-
+
+3
+
+-
+
+4
+
+26AWG
+
+1N(TX-)
+
+Green
+
+-
+
+6
+
+-
+
+5
+
+26AWG
+
+GND
+
+Black 2
+
+2
+
+-
+
+-
+
+6
+
+26AWG
+
+VIN
+
+Yellow 1
+
+1
+
+-
+
+-
+
+7
+
+26AWG
+
+VIN
+
+Red 1
+
+1
+
+-
+
+21
+
+Airy User Guide
+
+8
+
+26AWG
+
+GND
+
+White 2
+
+2
+
+-
+
+4
+
+9
+
+30AWG
+
+PPS
+
+Purple 3
+
+-
+
+-
+
+3
+
+10
+
+30AWG
+
+SYNC_OUT1
+
+Blue 2
+
+-
+
+-
+
+2
+
+11
+
+30AWG
+
+GPS
+
+Brown 1
+
+-
+
+-
+
+1
+
+3.3.3
+
+Power Interface
+
+The Airy power interface uses a standard DC 5.5 - 2.1 interface.
+If the LiDAR motor does not rotate after connecting the power supply, it may be due
+to a damaged cable. In this case, please contact Robosense.
+
+3.3.4
+
+RJ45 Ethernet Port
+
+The Airy Ethernet interface follows the EIA/TIA568B standard.
+
+3.3.5
+
+GPS Sync Interface
+
+The Airy sync interface is defined as follows: GPS REC is for GPS UART input, and
+GPS PULSE is for GPS PPS input.
+Important Note:
+When connecting the "Ground" of Airy to an external system, the power supply negative
+pole ("Ground") of the external system and the GPS system's "Ground" must be
+non-isolated and connected together.
+
+3.4
+
+Quick Connection
+
+The Airy network parameters can be configured, and the default factory setting uses
+fixed IP and port number mode, as shown in Table 6.
+Table 7
+Device
+
+IP Address
+
+Airy
+
+192.168.1.200
+
+Computer
+
+192.168.1.102
+
+Default Factory Network Configuration Table
+MSOP Package Port Number
+
+DIFOP Package Port Number
+
+6699
+
+7788
+
+When using the product, the user needs to set the computer's IP address to be in the
+same subnet as the product, for example, 192.168.1.x (where x can be any value
+between 1 and 254), and the subnet mask is 255.255.255.0. For unknown product
+network configuration information, please connect the product and use Wireshark to
+22
+
+Airy User Guide
+
+capture the output package of the product for analysis. The IP configuration and
+connection methods are as follows:
+1) Connecting the LiDAR
+The connection method is shown in Figure 10.
+a) Connect the LiDAR and Interface Box using the aviation plug.
+b) Connect the PC and Interface Box using the RJ45 Ethernet port.
+c) After powering on, under normal working conditions, the red and green
+power indicator lights on the LiDAR's Interface Box will be constantly
+on.
+
+Figure 10
+
+Interface Cable Connection Diagram
+
+2) Through the ".pcap" packets captured by Wireshark software, get the Local
+IP of Computer by analyzing " arp" packets
+a) Perform the following steps after the LiDAR and PC are connected:Start
+Wireshark (a third-party network analysis tool) and select the correct
+network interface to begin capturing packet.
+b) Use the search box in Wireshark and enter "arp" to search for the mutual
+addressing packets between the LiDAR and PC, as shown in Figure 11.
+
+23
+
+Airy User Guide
+
+Figure 11 Analyzing ARP Packets
+
+c) In Figure 11, the "SutengIn" in the Source column indicates the source
+information of the LiDAR, indicating that the Source IP is 192.168.1.200,
+which is the LiDAR's IP. The request is accessing 192.168.1.102, which
+is the PC's IP. If the local IP is not the requested access IP, then configure
+the PC's local IP as 192.168.1.102 as shown in step 3. If the access is
+successful, proceed to step 4.
+3) Configuring the PC's Local IP
+a) In the Control Panel, go to "Network and Internet" and then "Network
+and Sharing Center." In the "View your active networks" section, click
+on the corresponding Ethernet connection to enter the corresponding
+"Ethernet Status," and then click on "Properties."
+b) Double-click "Internet Protocol Version 4 (TCP/IPv4)" to enter the IP
+information settings and use a static IP for configuration.
+c) Set the local IP address to 192.168.1.102, subnet mask to 255.255.255.0,
+and click "OK" to complete the PC's static IP setting.
+4) Connection Completed
+Note:
+1)
+
+The time synchronization module (PTP & gPTP, GPS time synchronization module)
+is not included as a standard product. If you need to use these features,
+please purchase them separately and follow the connection method shown in
+Figure 10.
+
+2)
+
+The configuration of the local static IP provided above is only an example
+for Windows operating systems. For other operating systems, please refer
+to the actual instructions.
+
+24
+
+Airy User Guide
+
+4 Product Usage
+4.1
+
+Product Coordinate System
+
+The coordinates and rotation direction of the product are shown in Figure 12.
+
+Figure 12
+
+LiDAR Coordinate and Rotation Direction Illustration
+
+Note: The origin of the coordinates for the LiDAR is defined at the center of
+the LiDAR base.
+
+4.2
+
+Web UI Usage
+
+4.2.1
+
+Web UI Functions
+
+Airy supports parameter settings, viewing of operational information/status, and
+firmware upgrades through the Web UI interface.
+The Airy web address changes according to the Device IP. The default Device IP is
+192.168.1.200. If you have changed the Device IP, the web address will be the newly
+set IP.
+
+4.2.2
+
+Accessing the Web UI Interface
+
+Once the product is connected and correctly configured as required, use a computer
+browser to access the product's IP address (default Device IP: 192.168.1.200) to enter
+the Airy web homepage. The default page is the "Device" tab.
+25
+
+Airy User Guide
+
+4.2.3
+
+Using the Web UI Interface
+
+For detailed instructions on using the Web UI interface, please refer to Appendix A of
+the product manual.
+
+4.3
+
+RSView Usage
+
+For data visualization with Airy, you can use free tools such as Wireshark and
+tcp-dump to obtain raw data. RSView can provide a more convenient way to visualize
+the raw data.
+
+4.3.1
+
+Software Functions
+
+RSView enables real-time visualization of Airy data. It can also replay data saved in
+".pcap" file format, but does not support ".pcapng" files at the moment.
+In RSView, the distance measurement values obtained by Airy are displayed as points.
+It supports various custom colors to display data, such as reflection intensity, time,
+distance, horizontal angle, and laser beam index. The displayed data can be exported
+and saved in ".csv" format, and RSView version 3.1.3 and later versions support
+exporting data in ".las" format.
+RSView includes the following features:
+1) Real-time display of data via Ethernet.
+2) Save real-time data as PCAP files.
+3) Replay data from recorded PCAP files.
+4) Various visualization modes, such as distance, time, horizontal angle, etc.
+5) Display point data in tabular format.
+6) Export point cloud data as CSV files.
+7) Distance measurement tool.
+8) Display multiple frames of replayed data simultaneously.
+9) Show or hide individual laser beams from Airy.
+10) Cropping display.
+26
+
+Airy User Guide
+
+4.3.2
+
+Installing RSView
+
+RSView can be run on Windows 64-bit and Ubuntu 18.04 or higher operating systems.
+You can download the latest version of RSView software compressed package from
+the
+
+Robosense
+
+official
+
+website
+
+(http://www.robosense.cn/resources).
+
+After
+
+downloading, make sure the extraction path does not contain Chinese characters. The
+software does not require installation; simply run the executable file after extraction to
+use it.
+Note: During the prototype testing phase, please contact FAE to obtain the RSview
+software package.
+
+4.3.3
+
+Using RSView
+
+After opening RSView, you can access the user guide by pressing the F1 button or by
+clicking on the "RS-LiDAR User Guide" option in the Help menu.
+
+4.4
+
+Communication Protocols
+
+Airy communicates with a computer via Ethernet using UDP (User Datagram
+Protocol). The communication protocols between Airy and the computer fall into two
+categories, as described in Table 8.
+Table 8
+Protocol Name
+
+Abbreviation
+
+Protocol Overview
+Function
+
+Type
+
+Packet Size
+
+Send
+Interval
+
+Main data Stream
+Output Protocol
+
+MSOP
+
+Point cloud data
+
+UDP
+
+1248 bytes
+
+Approx.
+666.67 us
+
+Device Information
+Output Protocol
+
+DIFOP
+
+LiDAR
+information output
+
+UDP
+
+1248 bytes
+
+Approx.
+1s
+
+1)
+2)
+3)
+
+Note:
+Section 4.4 of the product manual describes and defines the payload (1248 bytes)
+of the protocols.
+The Main Data Stream Output Protocol (MSOP) encapsulates the laser scanning data,
+including distance, angle, and reflection intensity, into packets for output.
+The Device Information Output Protocol (DIFOP) outputs various configuration
+information about the current state of Airy.
+
+4.4.1
+
+MSOP and DIFOP Data Protocol
+27
+
+Airy User Guide
+
+Figure 13
+
+4.4.2
+
+LiDAR Data Structure Diagram
+
+Main Data Stream Output Protocol (MSOP)
+
+Main Data Stream Output Protocol: Main data Stream Output Protocol, abbreviated as
+MSOP.
+I/O Type: Product output, computer parsing.
+The default factory port number is 6699
+4.4.2.1 Header
+The frame header (Header) is 42 bytes in total and is used to identify the start position
+of the data. For details on the data structure, refer to Table 9.
+Table 9
+Information
+
+Offset Length（byte）
+
+Description
+
+pkt_head
+
+0
+
+4
+
+0x55AA055A
+
+REV0
+
+4
+
+8
+
+/
+
+4
+
+Packet transmission cycle
+count: 0-65535
+
+pktcnt
+28
+
+MSOP Header Data Table
+
+12
+
+Total
+Length(byte)
+
+42
+
+Airy User Guide
+
+REV
+
+16
+
+4
+
+/
+
+timestamp
+
+20
+
+10
+
+Timestamp, first 6 bytes
+indicate seconds, last 4
+bytes indicate nanoseconds
+
+REV
+
+30
+
+1
+
+/
+
+lidar_type
+
+31
+
+1
+
+0x10：airy
+
+lidar_model
+
+32
+
+1
+
+0x02:96 beams；
+
+REV
+
+33
+
+9
+
+/
+
+Note: The defined timestamp is used to record the system time with a resolution
+of 1 μs. For details, refer to the time definition in Appendix A.10 of the
+product manual.
+
+4.4.2.2 Data Block
+Table 10 Data Block Definition
+Description
+Data Block
+
+Data Block (1184 bytes)
+Data Block 1
+
+Data Block 2
+
+···
+
+Data Block 7
+
+Data Block 8
+
+0xffee
+
+0xffee
+
+···
+
+0xffee
+
+0xffee
+
+Azimuth 1
+
+Azimuth 1
+
+···
+
+Azimuth2
+
+Azimuth2
+
+Channel 1
+
+Channel data 1
+
+Channel data49
+
+···
+
+Channel data 1
+
+Channel data49
+
+Channel 2
+
+Channel data 2
+
+Channel data50
+
+···
+
+Channel data 2
+
+Channel data50
+
+…
+
+...
+
+...
+
+...
+
+...
+
+Channel 48
+
+Channel data 48
+
+Channel data 96
+
+Channel data 48
+
+Sequence
+Flag
+Horizontal
+Rotation Angle
+
+Channel data
+96
+
+Note: In dual-return mode, Data Block 1 and Data Block 2 represent the first
+return, while Data Block 3 and Data Block 4 represent the second return.
+
+1) Channel Data Definition
+Channel data is 3 bytes, with the high two bytes used to represent distance
+information and the low one byte used to represent reflectivity information, as
+shown in Table 11 .
+
+29
+
+Airy User Guide
+
+Table 11 Channel Data
+Channel data（3 bytes）
+2 bytes Distance
+Distance1 [15:8]
+
+Distance2 [7:0]
+
+1 byte Reflectivity
+Reflectivity
+
+Note: Distance is 2 bytes，resolution is 0.5 cm.
+
+Figure 14
+
+MSOP Packet illustration
+
+Red Box: Header ID
+Green Box: LiDAR Type and LiDAR Model
+Blue Box: Data Block Flag
+Black Box: Azimuth Value for Channel data 1
+Yellow Box: Distance Value for Channel data 1
+Orange Box: Reflectivity Value for Channel data 1
+Distance Value Calculation in Data Packet:
+a) The hexadecimal distance values in the data packet: 0x01, 0x0D
+b) Combine the data into 16 bits as a 16-bit unsigned integer, represented as:
+0x010D
+c) Convert the distance value to a decimal number: 269; then calculate based
+on the distance resolution
+d) Result: 269 × 0.5 cm = 134.5 cm = 1.345 m
+Angle Value Calculation in Data Packet:
+a) The hexadecimal angle values in the data packet: 0x00, 0x8B
+b) Combine the data into 16 bits as a 16-bit unsigned integer, represented as:
+30
+
+Airy User Guide
+
+0x008B
+c) Convert to a decimal number: 139, then divide the decimal result by 100
+d) Result: 139° / 100 = 1.39°
+Reflectivity Value Calculation in Data Packet:
+a) The hexadecimal reflectivity value in the data packet: 0x6E
+b) Convert to a decimal number: 110
+c) The resulting reflectivity value is 110
+2) Angle Value Definition:
+In each Block, the angle value output by Airy is the angle at which the first
+channel laser rangefinding occurs. This angle value is derived from the angle
+encoder, where the zero position of the angle encoder is the zero point of the
+angle. The resolution for horizontal rotation angle values is 0.01°.
+4.4.2.3 Tail
+Frame Tail (Tail) is 6 bytes long, with 4 bytes reserved for information and 2 bytes set
+to 0x00, 0xFF.
+
+4.4.3
+
+Device Info Output Protocol (DIFOP)
+
+Device Info Output Protocol, abbreviated as DIFOP, is used for product output and
+computer reading.
+I/O Type: Product output, computer read.
+The default port number is 7788.
+DIFOP is an "output-only" protocol used to periodically send information such as
+product serial number (S/N), firmware version, computer driver compatibility
+information, configuration information, angle information, running status, fault
+diagnosis, etc., to users. Users can read DIFOP to interpret specific information about
+the currently used product.
+A complete DIFOP packet has a data format structure of synchronization header, data
+area, and tail. Every packet has 1248 bytes totally. The basic structure of the data
+packet is shown in Table 12.
+31
+
+Airy User Guide
+
+Table 12 Data Format Structure of DIFOP Packet
+
+No.
+
+Information
+
+Offset
+
+Length（byte）
+
+1
+
+DIFOP header
+
+0
+
+8
+
+0xA5 0xFF 0x00 0x5A 0x11 0x11
+0x55 0x55
+
+2
+
+Motor Speed Setting
+
+8
+
+2
+
+Appendix A.1
+
+3
+
+Ethernet Source IP
+Address
+
+10
+
+4
+
+4
+
+Ethernet
+Destination IP
+Address
+
+14
+
+4
+
+5
+
+LiDAR MAC Address
+
+18
+
+6
+
+6
+
+MSOP Port
+
+24
+
+2
+
+7
+
+Reserved
+
+26
+
+2
+
+8
+
+DIFOP Port
+
+28
+
+2
+
+9
+
+Reserved
+
+30
+
+10
+
+10
+
+Mainboard Firmware
+Version
+
+40
+
+5
+
+Appendix A.3
+
+11
+
+Baseboard Firmware
+Version
+
+45
+
+5
+
+Appendix A.4
+
+12
+
+APP Firmware
+Version
+
+50
+
+5
+
+Appendix A.5
+
+13
+
+Motor Firmware
+Version
+
+55
+
+5
+
+Appendix A.6
+
+14
+
+Reserved
+
+65
+
+227
+
+15
+
+Product Serial
+Number
+
+292
+
+6
+
+16
+
+Reserved
+
+298
+
+2
+
+32
+
+17
+
+Return Mode
+
+300
+
+1
+
+18
+
+Time Sync Mode
+Setting
+
+301
+
+1
+
+19
+
+Time Sync Status
+
+302
+
+1
+
+20
+
+Time
+
+303
+
+10
+
+21
+
+Reserved
+
+313
+
+731
+
+Description
+
+Appendix A.2
+
+Appendix 7
+
+0x00:Dual
+0x04:Strongest
+0x05:Last
+0x06:First
+
+Appendix 8
+
+Appendix 9
+
+Airy User Guide
+
+1)
+2)
+3)
+
+22
+
+Mainboard Total
+Input Voltage
+
+1044
+
+2
+
+Appendix A.10
+
+23
+
+Device Input
+Voltage
+
+1066
+
+2
+
+Appendix A.11
+
+24
+
+Baseboard 12V
+Voltage
+
+1068
+
+2
+
+Appendix A.12
+
+25
+
+Reserved
+
+1070
+
+10
+
+26
+
+Mainboard Transmit
+Temperature
+
+1080
+
+2
+
+27
+
+Reserved
+
+1082
+
+10
+
+28
+
+IMU Calibration
+Data
+
+1092
+
+24
+
+Appendix A.14
+
+29
+
+Reserved
+
+1120
+
+126
+
+Reserved
+
+30
+
+Frame Tail
+
+1246
+
+2
+
+0x0F 0xF0
+
+Appendix A.13
+
+Note:
+The Header (DIFOP Identification Header) consists of the bytes 0xA5, 0xFF, 0x00,
+0x5A, 0x11, 0x11, 0x55, 0x55, and can be used as a check sequence for the packet.
+The Tail contains the bytes 0x0F, 0xF0.
+The definition and usage of each item's registers can be found in detail in
+Appendix A of the product manual. The corresponding relationship is specified
+in the Remarks column of Table 12.
+
+33
+
+Airy User Guide
+
+5 Product Maintenance
+5.1
+
+Transportation and Logistics
+Important
+
+Improper transportation can cause product damage!
+1) The product should be packaged with shockproof and moisture-proof materials to
+avoid damage during transportation. It is recommended to use the original
+packaging;
+2) Handle with care during transportation to avoid impact or dropping;
+3) When receiving the goods, carefully check the delivery list for any damages
+(including the product and packaging);
+4) If there is any transportation damage, refuse to accept the delivery and contact
+RoboSense promptly.
+
+5.2
+
+Storage
+Important
+
+Improper storage may cause product damage!
+1) Store the product in an indoor environment with normal temperature and dry
+conditions;
+2) Handle the product gently to avoid impact or dropping;
+3) The product should be stored in a safe environment to avoid corrosion,
+mechanical impact, or exposure to environments exceeding the protection level;
+4) Regularly inspect the condition of all components and packaging, and it is
+recommended to check every three months.
+
+5.3
+
+Product Cleaning
+
+To ensure accurate perception of the surrounding environment, keep the RS-LiDAR's
+circular protective cover clean.
+34
+
+Airy User Guide
+
+5.3.1
+
+Precautions
+
+Before cleaning the RS-LiDAR, carefully read and understand the content of this
+section. Improper cleaning may damage the product.
+When using the LiDAR in harsh environmental conditions, clean the surface
+regularly to keep the LiDAR clean. Otherwise, it may affect the normal operation
+of the LiDAR.
+
+5.3.2
+
+Required Materials
+
+1) Clean and dust-free cloth;
+2) Neutral solution at moderate temperature (such as soapy water, distilled water,
+99% concentration of ethanol, etc.).
+
+5.3.3
+
+Cleaning Method
+
+1) If the LiDAR surface is only covered with some dust:
+a) Use a clean and dust-free cloth, dip it in a small amount of neutral solution;
+b) Gently wipe the LiDAR surface;
+c) Dry it with a clean and dry dust-free cloth.
+2) If the LiDAR surface is covered with mud or other solid foreign objects:
+a) First, spray clean water on the dirty part of the LiDAR surface to remove the
+mud or foreign objects (Note: Do not directly wipe off the mud with a dust-free
+cloth, as it may scratch the surface, especially the protective cover);
+b) Then spray warm soapy water on the dirty part. The lubricating effect of the
+soapy water helps to remove the foreign objects. Gently wipe the LiDAR surface
+with a fiber cloth, but be careful not to scratch the surface;
+c) Finally, rinse off the residual soap on the LiDAR surface with clean water (if
+there is still residue, clean it again with 99% ethanol) and dry it with a clean and
+dry dust-free cloth.
+
+35
+
+Airy User Guide
+
+6 Fault Diagnosis
+This chapter lists some common problems encountered during the use of the product
+and their corresponding troubleshooting methods. For details, refer to Table 13.
+Table 13 Common Fault Troubleshooting Methods
+Fault Phenomenon
+
+Solution
+
+The Product Motor Does Not
+Rotate
+
+Check whether the connector cable on the aviation plug
+power/product side is loose or if the wiring harness is
+damaged.
+
+The Product Keeps Restarting
+During Startup
+
+Check the input power connection and polarity;
+Check if the voltage and current of the input power meet the
+requirements (when 12V voltage is applied, the input
+current should be ≥ 2A);
+Check if the installation plane of the product is level or if
+the screws on the bottom of the LiDAR are tightened too
+tightly.
+
+The Product Internally Rotates,
+But There is No Data
+
+Check if the LiDAR emits light normally;
+Check if the network connection is normal;
+Confirm if the computer-side network configuration is
+correct;
+Use other software (such as Wireshark) to check if the data
+is received;
+Disable the firewall and other security software that may
+block the network;
+Check if the power supply is normal;
+Try restarting the product.
+
+Wireshark Can Receive Data,
+But RSView Does Not Display
+Point Cloud
+
+Close the computer's firewall and run RSView through the
+firewall;
+Confirm that the computer's IP configuration matches the
+destination address set in the product;
+Confirm that the Sensor Network Configuration in RSView
+is set correctly;
+Confirm that the installation directory or configuration file
+storage directory of RSView does not contain any Chinese
+characters;
+Confirm that the data packets received by Wireshark are of
+the MSOP type.
+Table 12 (Continuation)
+
+Fault Phenomenon
+36
+
+Solution
+
+Airy User Guide
+
+The Product Has Frequent Data
+Loss
+
+Confirm if there is a large number of other network packets
+or network conflicts in the network;
+Confirm if there are other network products sending a large
+amount of data in broadcast mode, causing sensor data
+blocking;
+Confirm if the computer's performance and interface
+performance meet the requirements;
+Remove all other network products and directly connect to
+the computer to confirm if data loss occurs.
+
+Unable
+to
+Synchronize
+GPS/PTP/gPTP Time
+
+Confirm if the synchronization mode has been switched to
+the correct mode on the web page;
+Under the GPS+PPS time synchronization mode:
+Confirm if the GPS module's baud rate is 9600 bps, 8 data
+bits, no parity bit, and 1 stop bit;
+Confirm if the GPS module outputs 3.3V TTL or RS232
+level;
+Confirm if the 1PPS pulse is continuous and the wiring is
+correct;
+Confirm if the NMEA message format of GPRMC is
+correct;
+Confirm if the GPS module and interface box share the
+same ground;
+Confirm if the GPS module receives a valid fix;
+Confirm if the GPS module is validly positioned (outdoors);
+Under the PTP / gPTP time synchronization mode:
+Confirm if the PTP / gPTP Master synchronization protocol
+complies with the current PTP / gPTP protocol;
+Confirm if the PTP / gPTP Master is working properly.
+
+No Data Output After Passing
+Through the Router
+
+Close the DHCP function of the router or set the IP address
+of the sensor to the correct IP address internally in the
+router.
+
+ROS Driver Displays a Fixed
+Blank Area Rotating When
+Showing Point Cloud
+
+This phenomenon is normal. It occurs because the ROS
+driver splits the data into fixed packages for frame display.
+The blank part of the data will be displayed in the next
+frame.
+
+RSView software outputs point
+clouds as a single ray
+
+For Windows 10 systems, set RSView to run in Windows 7
+compatibility mode to resolve the issue.
+
+Note:
+If the above troubleshooting steps fail to resolve the issue, please contact
+RoboSense for further assistance.
+
+37
+
+Airy User Guide
+
+7 After-sales Service
+If the solutions provided in Chapter 6 of the troubleshooting guide do not solve the
+problem, please promptly contact RoboSense.
+Official Website: https://www.robosense.cn/en/contact
+Email: support@robosense.cn
+Phone: +86-0755-86325830 / +86-15338772453
+1)
+2)
+
+38
+
+Additional Information:
+Please wait for a confirmation response from RoboSense after-sales service
+before sending the product back.
+When sending the product back, please use the original packaging or an equivalent
+cushioned and moisture-resistant packaging.
+
+Airy User Guide
+
+Appendix A DIFOP Data Definitions
+This appendix supplements the definitions of each item in the DIFOP protocol
+outlined in Section 4.4.3, facilitating user understanding for product use and
+development. For calculations, big-endian mode is used, and "Value" represents the
+decimal number derived from the corresponding offset bytes.
+
+A.1 Motor Speed（MOT_SPD）
+Table 14 Motor Speed Settings
+Motor Speed Settings（2 bytes）
+No.
+
+byte 1
+
+Function
+
+byte 2
+
+MOT_SPD
+
+Register Description
+(1) This register is used to read the motor speed setting value.
+(2) For example, if the set value is 600 RPM, read byte 1 = 0x02 and byte 2 =
+0x58, Value = 600.
+
+A.2 Ethernet（ETH）
+Table 15 Ethernet
+Register of Ethernet（22 bytes）
+No.
+
+byte 1
+
+Fun.
+No.
+
+byte 2
+
+Fun.
+
+byte 4
+
+byte 5
+
+LIDAR_IP
+byte 9
+
+byte 10
+
+Fun.
+No.
+
+byte 3
+
+byte 6
+
+byte 7
+
+DEST_PC_IP
+
+byte 11
+
+byte 12
+
+byte 13
+
+byte 14
+
+byte 15
+
+MAC_ADDR
+byte 17
+
+byte 18
+
+Reserved
+
+byte 8
+
+byte 19
+
+byte 20
+
+DIFOP
+
+byte 16
+
+MSOP
+byte 21
+
+byte 22
+
+Reserved
+
+/
+
+/
+/
+
+Register Description
+1) LIDAR_IP is the source IP address of the LiDAR, occupying 4 bytes.
+2) DEST_PC_IP is the destination PC's IP address, occupying 4 bytes.
+3) MAC_ADDR is the MAC address of the LiDAR.
+4) MSOP and DIFOP each occupy 2 bytes, and the source and destination port
+numbers are required to be identical.
+
+39
+
+Airy User Guide
+
+A.3 Mainboard Firmware Version (TOP_FRM)
+Table 16 Mainboard Firmware Version
+Mainboard Firmware Version（5 bytes）
+No.
+
+byte 1
+
+byte 2
+
+Fun.
+
+byte 3
+
+byte 4
+
+byte 5
+
+TOP_FRM
+
+Register Description
+1) This register is used to read the mainboard firmware version number.
+2) For example, if byte 1 = 0x00, byte 2 = 0x03, byte 3 = 0x04, byte 4 = 0x01,
+and byte 5 = 0x50, then the firmware version number is: 00 03 04 01 50.
+
+A.4 Baseboard Firmware Version (BOT_FRM)
+Table 17 Baseboard Firmware Version
+Baseboard Firmware Version（5 bytes）
+No.
+
+byte 1
+
+Fun.
+
+byte 2
+
+byte 3
+
+byte 4
+
+byte 5
+
+BOT_FRM
+
+Register Description
+1) This register is used to read the baseboard firmware version number.
+2) For example, if byte 1 = 0x00, byte 2 = 0x03, byte 3 = 0x04, byte 4 = 0x00,
+and byte 5 = 0x06, then the firmware version number is: 00 03 04 00 06.
+
+A.5 APP Firmware Version (SOF_FRM)
+Table 18 APP Firmware Version
+APP Firmware Version（5 bytes）
+No.
+
+byte 1
+
+Fun.
+
+byte 2
+
+byte 3
+
+byte 4
+
+byte 5
+
+SOF_FRM
+
+Register Description
+1) This register is used to read the APP firmware version number.
+2) For example, if byte 1 = 0x00, byte 2 = 0x23, byte 3 = 0x03, byte 4 = 0x08,
+and byte 5 = 0x02, then the firmware version number is: 00 23 03 08 02.
+
+40
+
+Airy User Guide
+
+A.6 Motor Firmware Version (MOT_FRM)
+Table 19 Motor Firmware Version
+Motor Firmware Version（5 bytes）
+No.
+
+byte 1
+
+byte 2
+
+No.
+
+byte 3
+
+byte 4
+
+byte 5
+
+MOT_FRM
+
+Register Description
+1) This register is used to read the motor firmware version number.
+2) For example, if byte 1 = 0x00, byte 2 = 0x23, byte 3 = 0x02, byte 4 = 0x02,
+and byte 5 = 0x01, then the firmware version number is: 00 23 02 02 01.
+
+A.7 Product Serial Number（SN）
+Table 20 Product Serial Number
+SN（6 bytes）
+No.
+
+byte 1
+
+byte 2
+
+byte 3
+
+Fun.
+
+byte 4
+
+byte 5
+
+byte 6
+
+SN
+
+Register Description
+1) This register is used for the device serial number.
+2) Similar to a MAC address, it consists of 6 bytes, representing the product
+serial number in hexadecimal.
+
+A.8 Time Sync Mode Setting（TIME_SYNC_INFO）
+Table 21 Time Sync Information
+Table 20Time Sync Information (2 bytes)
+No.
+
+byte 1
+
+byte 2
+
+Fun.
+
+Time_Sync_Mode
+
+Time_Sync_State
+
+Register Description
+This register is used to read time synchronization information.
+Byte 1 is the time synchronization mode status bit, defined as follows:
+0x00: GPS
+0x01: E2E-L4
+0x02: P2P
+41
+
+Airy User Guide
+
+0x03: gPTP
+0x04: E2E-L2
+Byte 2 is the time synchronization success status bit, defined as follows:
+0x00: Not synchronized
+0x01: Synchronized successfully
+
+A.9 Time（UTC_TIME）
+Table 22 Register of Time
+Register of Time（共 10 bytes）
+No.
+
+byte 1
+
+byte 2
+
+byte 3
+
+Fun.
+
+byte 4
+
+byte 5
+
+byte 6
+
+byte 7
+
+byte 8
+
+sec
+
+byte 9
+
+byte10
+
+us
+
+Register Description
+1) This register is used to read time information.
+2) The range of the microsecond (us) value: 0 ~ 999,999.
+
+A.10 Mainboard Total Input Voltage（MAINBOARD_VOLTAGE）
+Table 23 Mainboard Total Input Voltage
+No.
+
+byte 1
+
+byte 2
+
+Fun.
+
+Mainboard Voltage
+
+Register Description
+1) This register is used to read the mainboard input voltage of the device.
+2) Unit: V. The voltage value consists of 2 bytes. The calculation formula is:
+Mainboard Voltage = Value / 100
+
+A.11 Device Input Voltage（MACHINE_VOLTAGE）
+Table 24 Device Input Voltage
+No.
+
+byte 1
+
+byte 2
+
+Fun.
+
+Machine Voltage
+
+Register Description
+1) This register is used to read the device's machine input voltage.
+2) Unit: V. The voltage value consists of 2 bytes. The calculation formula is:
+Machine Voltage = Value / 100
+42
+
+Airy User Guide
+
+A.12 Baseboard 12V Voltage（BOTTOMBOARD_VOLTAGE
+（12V））
+Table 25 Baseboard 12V Voltage
+No.
+
+byte 1
+
+byte 2
+
+Fun.
+
+Bottomboard Voltage（12V）
+
+Register Description
+1) This register is used to read the device's bottom board 12V voltage.
+2) Unit: V. The voltage value consists of 2 bytes. The calculation formula is:
+Bottomboard Voltage (12V) = Value / 100
+
+A.13 Mainboard Transmit Temperature
+（MAINBOARD_EMIT_TEMP）
+Table 26 Mainboard Transmit Temperature
+No.
+
+byte 1
+
+byte 2
+
+Fun.
+
+Mainboard Emit Temp
+
+Register Description
+1) This register is used to read the mainboard emission temperature of the
+device.
+2) Unit: ℃. The temperature value consists of 2 bytes. The calculation formula
+is:Mainboard Emit Temp = Value / 100
+
+A.14 IMU Calibration Data（IMU_CALIB_DATA）
+Table 27 IMU Data
+IMU Calibration Data（24 bytes）
+No.
+Fun.
+No.
+Fun.
+
+byte 1
+
+byte 2 byte 3 byte 4
+q_x
+
+byte 5
+
+byte 6
+
+byte 7
+
+byte 8
+
+q_y
+
+byte 9 byte 10 byte11 byte 12 byte 13 byte 14 byte 15 byte 16
+q_z
+
+q_w
+
+No. byte 17 byte 18 byte19 byte 20 byte 21 byte 22 byte 23 byte 24
+Fun.
+
+x
+
+y
+
+No. byte 25 byte 26 byte27 byte 28
+Fun.
+
+z
+43
+
+Airy User Guide
+
+Appendix B Structural Drawings
+
+44
+
+

@@ -1,0 +1,160 @@
+================================================================================
+Framesync 테스트 절차 (Python 구현)
+================================================================================
+
+[준비 사항]
+- 6대 카메라 연결 확인 (port0~port5)
+- 작업 디렉토리: /home/nvidia/works/framesync-pts
+
+================================================================================
+[1단계] 1대 장비 테스트
+================================================================================
+
+1. 카메라 연결 확인
+   터미널에서 실행:
+   ls -la /dev/video*
+
+2. 수동 테스트 실행
+   터미널에서 실행:
+   cd /home/nvidia/works/framesync-pts
+   ./framesync-6cam-image.sh
+   
+   또는 4대 카메라 테스트:
+   ./framesync-4cam-image.sh
+   
+   → 저장할 시간(초) 입력 (예: 1, 3, 5, 10, 30)
+   → 실행 완료 후 이미지 저장 확인
+
+3. NTP 시간 설정
+   ntp-time-setting.txt 파일 열기
+   → 파일 내용에 따라 시간 설정
+
+4. 자동 실행 스케줄 설정
+   터미널에서 실행:
+   cd /home/nvidia/works/framesync-pts
+   ./setup-auto-schedule.sh
+   
+   → 지정된 시간에 framesync-2cam-image-release.sh 자동 실행됨
+
+5. 실행 확인
+   (1) 로그 파일 확인
+       터미널에서 실행:
+       ls -la /home/nvidia/works/framesync-pts/logs/
+       cat /home/nvidia/works/framesync-pts/logs/framesync-2cam-auto_$(date +%Y%m%d).log | tail -50
+   
+   (2) 이미지 저장 폴더 확인
+       터미널에서 실행:
+       ls -la /home/nvidia/works/framesync-pts/Images/$(date +%Y%m%d)/
+   
+   (3) 로그 파일 생성 시간 확인
+       터미널에서 실행:
+       stat /home/nvidia/works/framesync-pts/logs/framesync-2cam-auto_$(date +%Y%m%d).log | grep -E "(Modify|Birth)"
+
+================================================================================
+[2단계] 2대 장비 테스트
+================================================================================
+
+1. 다른 장비에서 동일한 절차 반복
+   → [1단계]의 1~4번 과정을 다른 장비에서도 동일하게 실행
+
+2. NTP 시간 동기화 확인
+   두 장비 모두에서 터미널 실행:
+   timedatectl status   
+   → 두 장비의 시간이 동일한지 확인
+
+3. 2대 장비 동시 실행 확인
+   (1) ntp-time-setting.txt 파일 열기
+       → 두 장비 모두 동일한 시간으로 설정
+   
+   (2) 지정된 시간에 자동 실행 확인
+       → 두 장비 모두에서 로그 파일 생성 확인
+       → 두 장비 모두에서 이미지 저장 확인
+   
+   (3) 확인 명령어 (각 장비에서 실행)
+       ls -la /home/nvidia/works/framesync-pts/logs/
+       ls -la /home/nvidia/works/framesync-pts/Images/$(date +%Y%m%d)/
+
+================================================================================
+Framesync 테스트 절차 (C++ 구현)
+================================================================================
+
+[준비 사항]
+- 6대 카메라 연결 확인 (CAM0~CAM5)
+- 작업 디렉토리: /home/nvidia/works/framesync-pts-with-cpp
+- 실행 파일 빌드 완료: framesync_pts_cpp
+
+================================================================================
+[1단계] 4개 카메라 테스트
+================================================================================
+
+1. 카메라 연결 확인
+   터미널에서 실행:
+   ls -la /dev/video*
+
+2. 4개 카메라로 5초 캡처 실행
+   터미널에서 실행:
+   cd /home/nvidia/works/framesync-pts-with-cpp
+   ./framesync_pts_cpp 4 5
+   
+   → CAM0~CAM3 사용하여 5초간 캡처
+   → 실행 완료 후 결과 확인
+
+3. 결과 확인
+   (1) 출력 디렉토리 확인
+       터미널에서 실행:
+       ls -la Images/
+       ls -la Images/$(ls -t Images/ | head -1)/
+   
+   (2) CSV 파일 확인
+       터미널에서 실행:
+       ls -la Images/$(ls -t Images/ | head -1)/cam*_pts.csv
+       head -10 Images/$(ls -t Images/ | head -1)/cam0_pts.csv
+   
+   (3) 이미지 파일 확인 (이미지 저장 활성화 시)
+       터미널에서 실행:
+       ls -la Images/$(ls -t Images/ | head -1)/cam0/ | head -10
+
+================================================================================
+[2단계] 6개 카메라 테스트
+================================================================================
+
+1. 6개 카메라로 5초 캡처 실행
+   터미널에서 실행:
+   cd /home/nvidia/works/framesync-pts-with-cpp
+   ./framesync_pts_cpp 6 5
+   
+   → CAM0~CAM5 사용하여 5초간 캡처
+   → 실행 완료 후 결과 확인
+
+2. 결과 확인
+   (1) 출력 디렉토리 확인
+       터미널에서 실행:
+       ls -la Images/$(ls -t Images/ | head -1)/
+   
+   (2) 모든 카메라 CSV 파일 확인
+       터미널에서 실행:
+       ls -la Images/$(ls -t Images/ | head -1)/cam*_pts.csv
+       wc -l Images/$(ls -t Images/ | head -1)/cam*_pts.csv
+   
+   (3) Frame Sync 통계 확인
+       → 프로그램 종료 시 자동으로 출력되는 통계 정보 확인
+       → 평균 PTS 차이, 최대 차이 등 확인
+
+3. CSV 분석 (선택사항)
+   터미널에서 실행:
+   python3 analyze_csv_pts.py Images/$(ls -t Images/ | head -1)
+   
+   → Excel 파일 및 그래프 생성 확인
+   → excel/ 및 charts/ 디렉토리 확인
+
+================================================================================
+[참고] 실행 옵션
+================================================================================
+
+기본 형식:
+./framesync_pts_cpp [CAM_COUNT] [CAPTURE_SECONDS] [TIMEOUT_SECONDS] [SAVE_IMAGES]
+
+예제:
+./framesync_pts_cpp 4 5        # 4개 카메라, 5초 캡처
+./framesync_pts_cpp 6 5        # 6개 카메라, 5초 캡처
+./framesync_pts_cpp 6 3 20 0   # 6개 카메라, 3초 캡처, PTS만 수집 (이미지 저장 비활성화)

@@ -1,0 +1,55 @@
+/**:
+  ros__parameters:
+    # true면 10초마다 cap.read / 색·resize / GStreamer 콜백 / publish 평균 지연(μs) 로그
+    profile_pipeline_timings: true
+    cameras:
+      # Jetson: scale 시 GPU(nvvidconv) 리사이즈. x86: scale 시 CPU(videoscale) 사용. 부하가 크면 0,0 으로 풀해상도만 사용.
+      # GPU 리사이즈 사용 시: scale_width, scale_height 설정 (캡처는 width/height, 출력은 scale 크기로 GPU에서 리사이즈)
+      0:
+        id: 0
+        device: "/dev/video0"
+        width: 1920
+        height: 1080  # ISX031 기본 해상도
+        fps: 10
+        namespace: "camera0"
+        camera_type: "ISX031"
+        gstreamer_pipeline: ""
+        scale_width: 960   # GPU 리사이즈 (nvvidconv는 16 배수 권장, 540→544)
+        scale_height: 544
+        use_opencv_capture: true   # x86/CCG3: v4l2src 버퍼 미지원 시 검은 화면 방지
+      1:
+        id: 1
+        device: "/dev/video1"
+        width: 1920
+        height: 1080
+        fps: 10
+        namespace: "camera1"
+        camera_type: "ISX031"
+        gstreamer_pipeline: ""
+        scale_width: 960
+        scale_height: 544
+        use_opencv_capture: true
+      2:
+        id: 2
+        device: "/dev/video2"
+        width: 1920
+        height: 1080
+        fps: 10
+        namespace: "camera2"
+        camera_type: "ISX031"
+        gstreamer_pipeline: ""
+        scale_width: 960
+        scale_height: 544
+        use_opencv_capture: true
+      3:
+        id: 3
+        device: "/dev/video3"
+        width: 1920
+        height: 1080
+        fps: 10
+        namespace: "camera3"
+        camera_type: "ISX031"
+        gstreamer_pipeline: ""
+        scale_width: 960
+        scale_height: 544
+        use_opencv_capture: true

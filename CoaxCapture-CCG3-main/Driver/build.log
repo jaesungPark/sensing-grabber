@@ -1,0 +1,105 @@
+make[1]: Entering directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools'
+make[2]: Entering directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/pcie_a53_rw'
+cc    -c -o main.o main.c
+cc    -c -o serdes_data.o serdes_data.c
+cc    -c -o serdes_data_raw.o serdes_data_raw.c
+cc -c -std=c99 -o element_process.o element_process.c -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -std=c99 -o link_margin.o link_margin.c -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -c -std=c99 -o arm_pcie_protocol.o arm_pcie_protocol.c -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -lrt -o serdes_cfg main.o serdes_data.o serdes_data_raw.o element_process.o link_margin.o arm_pcie_protocol.o -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE	
+make[2]: Leaving directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/pcie_a53_rw'
+make[2]: Entering directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/pcie_a53_rw'
+cp serdes_cfg ../
+make[2]: Leaving directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/pcie_a53_rw'
+make[2]: Entering directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/pcie_reg_rw'
+cc -c -std=c99 -o reg_rw.o reg_rw.c -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -o reg_rw reg_rw.o
+make[2]: Leaving directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/pcie_reg_rw'
+make[2]: Entering directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/pcie_reg_rw'
+cp reg_rw  ../
+make[2]: Leaving directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/pcie_reg_rw'
+make[2]: Entering directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/xdma_v4l2_rw'
+cc -c -std=c99 -o video_rw.o video_rw.c -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -D_LARGE_FILE_SOURCE
+cc -o video_rw video_rw.o
+make[2]: Leaving directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/xdma_v4l2_rw'
+make[2]: Entering directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/xdma_v4l2_rw'
+cp video_rw  ../
+make[2]: Leaving directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools/xdma_v4l2_rw'
+make[1]: Leaving directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/tools'
+cd ./xdma_v4l2 && ./build_xdma.sh
+make[1]: Entering directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2'
+Makefile:17: XVC_FLAGS: .
+make -C /lib/modules/5.15.0-139-generic/build M=/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2 modules
+make[2]: Entering directory '/usr/src/linux-headers-5.15.0-139-generic'
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/Makefile:17: XVC_FLAGS: .
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/libxdma.o
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_cdev.o
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_ctrl.o
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_events.o
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_sgdma.o
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_xvc.o
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_bypass.o
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_mod.o
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_thread.o
+  CC [M]  /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.o
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘xthread_transfer_process’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:448:10: warning: unused variable ‘res’ [-Wunused-variable]
+  448 |  ssize_t res = 0;
+      |          ^~~
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:445:19: warning: unused variable ‘xdev’ [-Wunused-variable]
+  445 |  struct xdma_dev *xdev = engine->xdev;
+      |                   ^~~~
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘grab_one_frame’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:546:27: warning: unused variable ‘monitor’ [-Wunused-variable]
+  546 |  struct transfer_monitor *monitor;
+      |                           ^~~~~~~
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘xthread_video’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:597:6: warning: unused variable ‘time_stamp_l’ [-Wunused-variable]
+  597 |  u32 time_stamp_l;
+      |      ^~~~~~~~~~~~
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘xdma_video_queue_setup’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:785:11: error: ‘struct vb2_queue’ has no member named ‘max_num_buffers’; did you mean ‘num_buffers’?
+  785 |   if (vq->max_num_buffers + *nbuffers < 3)
+      |           ^~~~~~~~~~~~~~~
+      |           num_buffers
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:786:24: error: ‘struct vb2_queue’ has no member named ‘max_num_buffers’; did you mean ‘num_buffers’?
+  786 |    *nbuffers = 3 - vq->max_num_buffers;
+      |                        ^~~~~~~~~~~~~~~
+      |                        num_buffers
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘xdma_video_buf_prepare’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:810:19: warning: unused variable ‘sgt’ [-Wunused-variable]
+  810 |  struct sg_table *sgt = vb2_dma_sg_plane_desc(vb, 0);
+      |                   ^~~
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘xdma_video_buf_cleanup’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:909:29: warning: unused variable ‘vc’ [-Wunused-variable]
+  909 |  struct xdma_video_channel *vc = vb2_get_drv_priv(vb->vb2_queue);
+      |                             ^~
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘xdma_video_g_fmt_vid_cap’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:976:6: warning: unused variable ‘video_format’ [-Wunused-variable]
+  976 |  u32 video_format;
+      |      ^~~~~~~~~~~~
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘xdma_video_try_fmt_vid_cap’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:1024:6: warning: unused variable ‘video_format’ [-Wunused-variable]
+ 1024 |  u32 video_format;
+      |      ^~~~~~~~~~~~
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘xdma_video_g_input’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:1341:29: warning: unused variable ‘vc’ [-Wunused-variable]
+ 1341 |  struct xdma_video_channel *vc = video_drvdata(file);
+      |                             ^~
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c: In function ‘xdma_video_init’:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:1495:11: error: ‘struct vb2_queue’ has no member named ‘min_queued_buffers’
+ 1495 |   vc->vidq.min_queued_buffers = 2;
+      |           ^
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:1587:30: warning: unused variable ‘vc’ [-Wunused-variable]
+ 1587 |   struct xdma_video_channel *vc = &dev->video_channels[ch];
+      |                              ^~
+At top level:
+/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.c:407:13: warning: ‘xdma_request_submit’ defined but not used [-Wunused-function]
+  407 | static void xdma_request_submit(struct xdma_video_dev *dev, struct user_frame_request *req)
+      |             ^~~~~~~~~~~~~~~~~~~
+make[3]: *** [scripts/Makefile.build:297: /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.o] Error 1
+make[2]: *** [Makefile:1910: /home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2] Error 2
+make[2]: Leaving directory '/usr/src/linux-headers-5.15.0-139-generic'
+make[1]: *** [Makefile:44: all] Error 2
+make[1]: Leaving directory '/home/katech/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2'
+make: *** [Makefile:4: all] Error 2

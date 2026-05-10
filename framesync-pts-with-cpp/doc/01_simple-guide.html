@@ -1,0 +1,591 @@
+<!DOCTYPE html><html><head>
+      <title>01_simple-guide</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:////home/nvidia/.cursor/extensions/shd101wyy.markdown-preview-enhanced-0.8.20-universal/crossnote/dependencies/katex/katex.min.css">
+      
+      
+      <script type="text/javascript" src="file:////home/nvidia/.cursor/extensions/shd101wyy.markdown-preview-enhanced-0.8.20-universal/crossnote/dependencies/mermaid/mermaid.min.js" charset="UTF-8"></script>
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="gmsl2-멀티-카메라-시스템-frame-sync-가이드-c">GMSL2 멀티 카메라 시스템 Frame Sync 가이드 (C++) </h1>
+<h2 id="-목차">📋 목차 </h2>
+<ol>
+<li><a href="#1-%EC%8B%9C%EC%8A%A4%ED%85%9C-%EA%B0%9C%EC%9A%94">시스템 개요</a></li>
+<li><a href="#2-pts-%EC%84%A4%EC%A0%95-%EB%B0%8F-%EC%A0%84%EB%8B%AC">PTS 설정 및 전달</a></li>
+<li><a href="#3-%EB%B2%84%ED%8D%BC-%EB%B0%8F-%ED%81%90-%EA%B5%AC%EC%A1%B0">버퍼 및 큐 구조</a></li>
+<li><a href="#4-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EC%A0%80%EC%9E%A5-%ED%94%84%EB%A1%9C%EC%84%B8%EC%8A%A4">이미지 저장 프로세스</a></li>
+<li><a href="#5-%ED%95%B5%EC%8B%AC-%ED%8F%AC%EC%9D%B8%ED%8A%B8">핵심 포인트</a></li>
+<li><a href="#6-%EA%B2%80%EC%A6%9D-%EA%B2%B0%EA%B3%BC-%EC%98%88%EC%8B%9C">검증 결과 예시</a></li>
+</ol>
+<hr>
+<h2 id="1-시스템-개요">1. 시스템 개요 </h2>
+<h3 id="11-전체-아키텍처">1.1 전체 아키텍처 </h3>
+<div class="mermaid">graph LR
+    A[GMSL2 카메라] --&gt; B[MAX9296&lt;br/&gt;Deserializer]
+    B --&gt; C[V4L2 드라이버&lt;br/&gt;PTS 설정]
+    C --&gt; D[GStreamer&lt;br/&gt;v4l2src]
+    D --&gt; E[tee 분기]
+    E --&gt; F1[appsink sink_pts&lt;br/&gt;PTS 수집]
+    E --&gt; F2[appsink sink_image&lt;br/&gt;이미지 저장]
+    F1 --&gt; G[C++ CameraManager&lt;br/&gt;on_new_pts]
+    F2 --&gt; H[C++ CameraManager&lt;br/&gt;on_new_image]
+    H --&gt; I[JPEG 파일 저장]
+    
+    style A fill:#e1f5ff
+    style B fill:#fff4e1
+    style C fill:#ffe1f5
+    style D fill:#e1ffe1
+    style E fill:#e1ffe1
+    style F1 fill:#e1ffe1
+    style F2 fill:#e1ffe1
+    style G fill:#f5e1ff
+    style H fill:#f5e1ff
+    style I fill:#ffe1e1
+</div><h3 id="12-핵심-구성-요소">1.2 핵심 구성 요소 </h3>
+<table>
+<thead>
+<tr>
+<th>구성 요소</th>
+<th>역할</th>
+<th>위치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GMSL2</strong></td>
+<td>고속 시리얼 통신</td>
+<td>하드웨어</td>
+</tr>
+<tr>
+<td><strong>V4L2 드라이버</strong></td>
+<td>프레임 수신 및 PTS 설정</td>
+<td>커널 공간</td>
+</tr>
+<tr>
+<td><strong>GStreamer</strong></td>
+<td>멀티미디어 파이프라인</td>
+<td>사용자 공간</td>
+</tr>
+<tr>
+<td><strong>CameraManager</strong></td>
+<td>카메라별 관리 클래스</td>
+<td>C++ 애플리케이션</td>
+</tr>
+<tr>
+<td><strong>nvvidconv/nvjpegenc</strong></td>
+<td>하드웨어 가속 인코딩</td>
+<td>GStreamer 플러그인</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-pts-설정-및-전달">2. PTS 설정 및 전달 </h2>
+<h3 id="21-pts-생성-흐름">2.1 PTS 생성 흐름 </h3>
+<div class="mermaid">sequenceDiagram
+    participant HW as 하드웨어&lt;br/&gt;센서
+    participant V4L2 as V4L2 드라이버
+    participant GST as GStreamer
+    participant Tee as tee 분기
+    participant PTSApp as appsink sink_pts
+    participant Cpp as C++ on_new_pts
+    participant ImageApp as appsink sink_image
+    participant CppImg as C++ on_new_image
+    
+    HW-&gt;&gt;V4L2: 프레임 캡처
+    V4L2-&gt;&gt;V4L2: VIDIOC_DQBUF&lt;br/&gt;PTS 설정 struct timeval
+    V4L2-&gt;&gt;GST: 버퍼 + PTS 전달
+    Note over GST: do-timestamp=true&lt;br/&gt;V4L2 타임스탬프를 PTS로 사용
+    GST-&gt;&gt;Tee: 버퍼 + PTS 전달
+    Tee-&gt;&gt;PTSApp: 버퍼 + PTS (PTS 수집용)
+    Tee-&gt;&gt;ImageApp: 버퍼 + PTS (이미지 저장용)
+    PTSApp-&gt;&gt;Cpp: on_new_pts 콜백&lt;br/&gt;buffer.pts
+    ImageApp-&gt;&gt;CppImg: on_new_image 콜백&lt;br/&gt;buffer.pts
+    Cpp-&gt;&gt;Cpp: pts_ms = buffer.pts / 1000000.0&lt;br/&gt;CSV 파일 기록
+    CppImg-&gt;&gt;CppImg: pts_ms = buffer.pts / 1000000.0&lt;br/&gt;이미지 파일명 생성
+</div><h3 id="22-pts-설정-위치">2.2 PTS 설정 위치 </h3>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>[CMOS 센서] 
+    ↓ (프레임 캡처)
+[V4L2 드라이버] ← PTS 설정 지점 (VIDIOC_DQBUF)
+    ↓ (do-timestamp=true)
+[GStreamer v4l2src] ← PTS 전달
+    ↓ (tee 분기)
+[appsink sink_pts] ← PTS 수집 (on_new_pts)
+[appsink sink_image] ← 이미지 저장 (on_new_image)
+    ↓
+[C++ CameraManager] ← PTS 사용
+</code></pre><p><strong>핵심</strong>: PTS는 <strong>V4L2 드라이버에서 설정</strong>되며, <code>do-timestamp=true</code> 설정으로 GStreamer가 V4L2의 하드웨어 타임스탬프를 PTS로 사용합니다. <code>tee</code>로 파이프라인을 분기하여 PTS 수집과 이미지 저장을 독립적으로 처리합니다.</p>
+<hr>
+<h2 id="3-버퍼-및-큐-구조">3. 버퍼 및 큐 구조 </h2>
+<h3 id="31-5계층-버퍼-구조">3.1 5계층 버퍼 구조 </h3>
+<div class="mermaid">graph TD
+    A[V4L2 버퍼&lt;br/&gt;3-4개/채널&lt;br/&gt;커널 공간] --&gt; B[GStreamer v4l2src&lt;br/&gt;2-3개]
+    B --&gt; C[GStreamer tee&lt;br/&gt;분기]
+    C --&gt; D1[queue PTS&lt;br/&gt;100개 버퍼]
+    C --&gt; D2[queue Image&lt;br/&gt;30개 버퍼]
+    D1 --&gt; E1[appsink sink_pts&lt;br/&gt;max-buffers=1]
+    D2 --&gt; E2[appsink sink_image&lt;br/&gt;max-buffers=5]
+    E1 --&gt; F[C++ on_new_pts&lt;br/&gt;CSV 기록]
+    E2 --&gt; G[C++ on_new_image&lt;br/&gt;JPEG 저장]
+    
+    style A fill:#ffe1f5
+    style B fill:#e1ffe1
+    style C fill:#e1ffe1
+    style D1 fill:#e1ffe1
+    style D2 fill:#e1ffe1
+    style E1 fill:#e1ffe1
+    style E2 fill:#e1ffe1
+    style F fill:#f5e1ff
+    style G fill:#f5e1ff
+</div><h3 id="32-각-계층의-역할">3.2 각 계층의 역할 </h3>
+<table>
+<thead>
+<tr>
+<th>계층</th>
+<th>크기</th>
+<th>역할</th>
+<th>특징</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V4L2 버퍼</strong></td>
+<td>3-4개</td>
+<td>하드웨어 프레임 저장</td>
+<td>커널 공간, MMAP</td>
+</tr>
+<tr>
+<td><strong>GStreamer queue (PTS)</strong></td>
+<td>100개</td>
+<td>PTS 수집용 버퍼링</td>
+<td>지터 흡수</td>
+</tr>
+<tr>
+<td><strong>GStreamer queue (Image)</strong></td>
+<td>30개</td>
+<td>이미지 저장용 버퍼링</td>
+<td>하드웨어 인코딩 전 버퍼링</td>
+</tr>
+<tr>
+<td><strong>appsink sink_pts</strong></td>
+<td>1개</td>
+<td>PTS 수집 전 버퍼링</td>
+<td><code>drop=true</code> 시 블로킹 없음</td>
+</tr>
+<tr>
+<td><strong>appsink sink_image</strong></td>
+<td>5개</td>
+<td>이미지 저장 전 버퍼링</td>
+<td><code>drop=true</code> 시 블로킹 없음</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4-이미지-저장-프로세스">4. 이미지 저장 프로세스 </h2>
+<h3 id="41-c-콜백-처리-흐름">4.1 C++ 콜백 처리 흐름 </h3>
+<div class="mermaid">graph LR
+    A[GStreamer&lt;br/&gt;appsink sink_image] --&gt;|콜백| B[C++ on_new_image]
+    B --&gt;|PTS 추출| C[동기화 기준 확인]
+    C --&gt;|sync_base 이후| D[프레임 번호 계산]
+    D --&gt;|max_frame_number 체크| E[JPEG 버퍼 추출]
+    E --&gt;|파일명 생성| F[0001_0000.00ms.jpg]
+    F --&gt;|디스크 저장| G[JPEG 파일]
+    
+    style B fill:#f5e1ff
+    style E fill:#fff4e1
+    style F fill:#fff4e1
+    style G fill:#ffe1e1
+</div><h3 id="42-처리-단계">4.2 처리 단계 </h3>
+<ol>
+<li>
+<p><strong>on_new_image 콜백</strong> (GStreamer appsink)</p>
+<ul>
+<li>PTS 추출 및 동기화 기준 확인</li>
+<li><code>sync_base_pts</code> 이후 프레임만 처리</li>
+<li>프레임 번호 계산 (<code>image_frame_counter</code>)</li>
+<li><code>max_frame_number</code> 체크</li>
+</ul>
+</li>
+<li>
+<p><strong>JPEG 버퍼 추출</strong></p>
+<ul>
+<li><code>nvjpegenc</code>로 인코딩된 JPEG 데이터 추출</li>
+<li>GStreamer 버퍼에서 직접 읽기</li>
+</ul>
+</li>
+<li>
+<p><strong>파일 저장</strong></p>
+<ul>
+<li>파일명 형식: <code>0001_0000.00ms.jpg</code></li>
+<li>상대 PTS 기준 (첫 프레임 = 0.00ms)</li>
+<li>동기 저장 (콜백 내에서 직접 저장)</li>
+</ul>
+</li>
+</ol>
+<h3 id="43-python-버전과의-차이점">4.3 Python 버전과의 차이점 </h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>Python 버전</th>
+<th>C++ 버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>저장 방식</strong></td>
+<td>비동기 워커 쓰레드 + 큐</td>
+<td>동기 저장 (콜백 내)</td>
+</tr>
+<tr>
+<td><strong>이미지 변환</strong></td>
+<td>OpenCV YUV → RGB</td>
+<td>하드웨어 인코딩 (nvjpegenc)</td>
+</tr>
+<tr>
+<td><strong>파이프라인</strong></td>
+<td>단일 appsink</td>
+<td>두 개의 appsink (tee 분기)</td>
+</tr>
+<tr>
+<td><strong>파일명 형식</strong></td>
+<td><code>frame_0001_pts_16.98ms.jpg</code></td>
+<td><code>0001_0000.00ms.jpg</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="5-핵심-포인트">5. 핵심 포인트 </h2>
+<h3 id="51-pts-설정">5.1 PTS 설정 </h3>
+<ul>
+<li><strong>위치</strong>: V4L2 드라이버 (커널 공간)</li>
+<li><strong>시점</strong>: <code>VIDIOC_DQBUF</code> 호출 시</li>
+<li><strong>형식</strong>: <code>struct timeval</code> (하드웨어 타임스탬프)</li>
+<li><strong>전달</strong>: <code>do-timestamp=true</code>로 GStreamer가 PTS로 사용</li>
+<li><strong>분기</strong>: <code>tee</code>로 PTS 수집과 이미지 저장 분리</li>
+</ul>
+<h3 id="52-버퍼-관리">5.2 버퍼 관리 </h3>
+<ul>
+<li><strong>V4L2 버퍼</strong>: 각 <code>/dev/video</code> 디바이스마다 독립적 (3-4개)</li>
+<li><strong>GStreamer queue (PTS)</strong>: 100개 버퍼로 지터 흡수</li>
+<li><strong>GStreamer queue (Image)</strong>: 30개 버퍼로 하드웨어 인코딩 전 버퍼링</li>
+<li><strong>appsink sink_pts</strong>: 1개 (PTS 수집용, 최소 버퍼)</li>
+<li><strong>appsink sink_image</strong>: 5개 (이미지 저장용)</li>
+</ul>
+<h3 id="53-동기화-검증">5.3 동기화 검증 </h3>
+<ol>
+<li>
+<p><strong>첫 프레임 동기화</strong></p>
+<ul>
+<li>모든 카메라의 첫 프레임 PTS 수집</li>
+<li><code>sync_base_pts = max(first_frame_pts)</code> 설정</li>
+<li><code>sync_base_pts</code> 이후 프레임만 저장</li>
+</ul>
+</li>
+<li>
+<p><strong>PTS 차이 계산</strong></p>
+<ul>
+<li><code>diff = abs(cam0_pts - cam1_pts)</code></li>
+<li>통계 계산 (평균, 최대, 표준편차)</li>
+<li>CSV 파일 저장</li>
+</ul>
+</li>
+<li>
+<p><strong>프레임 번호 제한</strong></p>
+<ul>
+<li><code>max_frame_number</code> 기반 제한</li>
+<li>목표 시간에 맞춰 정확한 프레임 수 저장</li>
+<li>예: 1초 = 30프레임, 5초 = 150프레임, 10초 = 300프레임</li>
+</ul>
+</li>
+</ol>
+<h3 id="54-성능-최적화">5.4 성능 최적화 </h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>설정값</th>
+<th>목적</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>appsink sink_pts max-buffers</strong></td>
+<td>1개</td>
+<td>PTS 수집 최소화</td>
+</tr>
+<tr>
+<td><strong>appsink sink_image max-buffers</strong></td>
+<td>5개</td>
+<td>이미지 저장 안정성</td>
+</tr>
+<tr>
+<td><strong>GStreamer queue (PTS)</strong></td>
+<td>100개</td>
+<td>지터 흡수</td>
+</tr>
+<tr>
+<td><strong>GStreamer queue (Image)</strong></td>
+<td>30개</td>
+<td>하드웨어 인코딩 전 버퍼링</td>
+</tr>
+<tr>
+<td><strong>하드웨어 가속</strong></td>
+<td>nvvidconv + nvjpegenc</td>
+<td>I/O 블로킹 최소화</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="6-주요-설정">6. 주요 설정 </h2>
+<h3 id="61-gstreamer-파이프라인">6.1 GStreamer 파이프라인 </h3>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token comment">// 이미지 저장 활성화 시</span>
+<span class="token string">"v4l2src device=/dev/video0 do-timestamp=true ! "</span>
+<span class="token string">"video/x-raw ! "</span>
+<span class="token string">"nvvidconv ! video/x-raw,format=I420 ! "</span>
+<span class="token string">"tee name=t "</span>
+<span class="token string">"t. ! queue max-size-buffers=30 ! "</span>
+<span class="token string">"nvjpegenc ! "</span>
+<span class="token string">"appsink name=sink_image emit-signals=true max-buffers=5 drop=true sync=false "</span>
+<span class="token string">"t. ! queue max-size-buffers=100 ! "</span>
+<span class="token string">"appsink name=sink_pts emit-signals=true max-buffers=1 drop=true sync=false"</span>
+</code></pre><h3 id="62-cameramanager-클래스-구조">6.2 CameraManager 클래스 구조 </h3>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">CameraManager</span> <span class="token punctuation">{</span>
+    <span class="token comment">// PTS 수집</span>
+    <span class="token keyword keyword-static">static</span> GstFlowReturn <span class="token function">on_new_pts</span><span class="token punctuation">(</span>GstElement<span class="token operator">*</span> sink<span class="token punctuation">,</span> gpointer user_data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">// 이미지 저장</span>
+    <span class="token keyword keyword-static">static</span> GstFlowReturn <span class="token function">on_new_image</span><span class="token punctuation">(</span>GstElement<span class="token operator">*</span> sink<span class="token punctuation">,</span> gpointer user_data<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">// 동기화 기준 설정</span>
+    <span class="token keyword keyword-void">void</span> <span class="token function">setSyncBasePTS</span><span class="token punctuation">(</span><span class="token keyword keyword-double">double</span> sync_base<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">// 프레임 번호 제한</span>
+    <span class="token keyword keyword-void">void</span> <span class="token function">setMaxFrameNumber</span><span class="token punctuation">(</span><span class="token keyword keyword-int">int</span> max_frame<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><hr>
+<h2 id="7-요약">7. 요약 </h2>
+<h3 id="-핵심-특징">✅ 핵심 특징 </h3>
+<ol>
+<li><strong>하드웨어 동기화</strong>: GMSL2 + MAX9296의 동기화</li>
+<li><strong>정확한 PTS</strong>: V4L2 하드웨어 타임스탬프 사용</li>
+<li><strong>파이프라인 분기</strong>: tee로 PTS 수집과 이미지 저장 분리</li>
+<li><strong>하드웨어 가속</strong>: nvvidconv + nvjpegenc로 I/O 블로킹 최소화</li>
+<li><strong>정확한 프레임 수</strong>: max_frame_number 기반 제한</li>
+<li><strong>검증 가능</strong>: PTS 기반 동기화 분석 및 CSV 저장</li>
+</ol>
+<h3 id="-데이터-흐름">📊 데이터 흐름 </h3>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>GMSL2 → V4L2 (PTS 설정) → GStreamer (PTS 전달) → tee 분기
+                                                      ↓
+                                    ┌─────────────────┴─────────────────┐
+                                    ↓                                   ↓
+                            appsink sink_pts                    appsink sink_image
+                                    ↓                                   ↓
+                            C++ on_new_pts                      C++ on_new_image
+                                    ↓                                   ↓
+                            CSV 파일 기록                        JPEG 파일 저장
+</code></pre><h3 id="-검증-항목">🔍 검증 항목 </h3>
+<ul>
+<li>평균 PTS 차이</li>
+<li>최대 차이</li>
+<li>표준편차</li>
+<li>프레임 간격 변동성 (10ms 초과 분석)</li>
+<li>첫 프레임 동기화</li>
+<li>프레임 수 정확도 (목표 시간 대비)</li>
+</ul>
+<hr>
+<h2 id="6-검증-결과-예시">6. 검증 결과 예시 </h2>
+<h3 id="61-실제-검증-결과-10초-캡처">6.1 실제 검증 결과 (10초 캡처) </h3>
+<h4 id="-상세-timestamp-로그-처음-33개-프레임-약-1초">📋 상세 Timestamp 로그 (처음 33개 프레임, 약 1초) </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>Frame CAM0 CAM1 CAM2 CAM3 CAM4 CAM5 최대차이
+    1     0.00     0.00     0.00     0.00     0.00     0.00     0.00
+    2    33.36    33.34    33.32    33.35    33.35    33.33     0.04
+    3    66.73    66.75    66.73    66.74    66.74    66.74     0.02
+    4   100.02   100.02   100.01   100.02   100.01    99.99     0.03
+    5   133.33   133.35   133.34   133.33   133.33   133.34     0.02
+    6   166.66   166.69   166.66   166.68   166.66   166.67     0.03
+    7   200.02   200.02   200.02   200.01   200.00   200.00     0.02
+    8   233.35   233.35   233.35   233.33   233.33   233.34     0.02
+    9   266.67   266.68   266.67   266.67   266.67   266.67     0.01
+   10   300.01   300.02   300.01   299.99   300.00   300.00     0.03
+   11   333.35   333.35   333.36   333.34   333.33   333.34     0.03
+   12   366.67   366.69   366.68   366.68   366.67   366.70     0.03
+   13   400.01   400.02   400.02   400.01   400.01   400.01     0.01
+   14   433.35   433.35   433.36   433.34   433.36   433.34     0.02
+   15   466.67   466.69   466.68   466.70   466.68   466.68     0.03
+   16   500.01   500.02   500.01   500.01   500.01   500.02     0.01
+   17   533.34   533.35   533.34   533.33   533.34   533.33     0.02
+   18   566.66   566.69   566.67   566.68   566.67   566.68     0.03
+   19   600.01   600.02   600.01   600.01   600.01   600.02     0.01
+   20   633.34   633.34   633.34   633.33   633.33   633.34     0.01
+   21   666.66   666.68   666.67   666.67   666.65   666.66     0.03
+   22   700.01   700.01   700.01   700.00   699.99   700.00     0.02
+   23   733.37   733.37   733.36   733.33   733.33   733.34     0.04
+   24   766.70   766.73   766.71   766.71   766.76   766.72     0.06
+   25   800.06   800.03   800.04   800.01   800.05   800.02     0.05
+   26   833.35   833.37   833.37   833.36   833.36   833.54     0.19
+   27   866.69   866.72   866.68   866.69   866.69   866.69     0.04
+   28   900.03   900.05   900.04   900.04   900.04   900.05     0.02
+   29   933.37   933.38   933.37   933.37   933.38   933.37     0.01
+   30   966.74   966.73   966.70   966.70   966.69   966.70     0.05
+   31  1000.06  1000.07  1000.05  1000.06  1000.05  1000.06     0.02
+   32  1033.37  1033.38  1033.36  1033.36  1033.37  1033.37     0.02
+   33  1066.71  1066.72  1066.67  1066.68  1066.68  1066.69     0.05
+</code></pre><h4 id="-frame-sync-통계">📊 Frame Sync 통계 </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>평균 PTS 차이: 0.03ms
+최대 차이: 0.19ms
+최소 차이: 0.00ms
+표준편차: 0.03ms
+실제 프레임 수: CAM0=300개, CAM1=300개, CAM2=300개, CAM3=300개, CAM4=300개, CAM5=300개
+총 프레임 수: 1800개 (각 카메라별 합계)
+</code></pre><h4 id="-33ms-기준-10ms-범위-벗어남-분석">🎯 33ms 기준 ±10ms 범위 벗어남 분석 </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>33ms 기준 ±10ms 범위 벗어남: 0개 / 1794개 (프레임 간격 개수)
+비율: 0.00%
+</code></pre><h3 id="62-python-분석-스크립트-결과">6.2 Python 분석 스크립트 결과 </h3>
+<p><code>analyze_csv_pts.py</code> 스크립트를 실행하면 Excel 파일과 그래프가 생성됩니다:</p>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>📋 주요 통계:
+   평균 프레임 간격: 33.33ms
+   평균 카메라 간 차이: 0.13ms
+   최대 카메라 간 차이: 6.50ms
+   프레임 간격 오류: 0개 (0.00%)
+</code></pre><p><strong>생성되는 파일:</strong></p>
+<ul>
+<li><code>excel/csv_pts_analysis_YYYYMMDD_HHMMSS.xlsx</code>: 상세 통계 및 그래프</li>
+<li><code>charts/frame_interval_chart.png</code>: 프레임 간격 차트</li>
+<li><code>charts/pts_difference_chart.png</code>: 카메라 간 PTS 차이 차트</li>
+<li><code>charts/average_interval_bar_chart.png</code>: 평균 간격 막대 그래프</li>
+</ul>
+<h3 id="63-검증-결과-해석">6.3 검증 결과 해석 </h3>
+<h4 id="-우수한-동기화-성능">✅ 우수한 동기화 성능 </h4>
+<ol>
+<li>
+<p><strong>평균 PTS 차이: 0.03ms</strong></p>
+<ul>
+<li>6개 카메라 간 평균 차이가 0.03ms로 매우 우수</li>
+<li>목표인 10ms 이내 동기화를 크게 달성</li>
+</ul>
+</li>
+<li>
+<p><strong>최대 차이: 0.19ms</strong></p>
+<ul>
+<li>전체 캡처 구간에서 최대 차이가 0.19ms</li>
+<li>하드웨어 동기화가 정확하게 작동함을 확인</li>
+</ul>
+</li>
+<li>
+<p><strong>프레임 간격 정확도: 0.00% 오류</strong></p>
+<ul>
+<li>33ms 기준 ±10ms 범위를 벗어난 프레임이 0개</li>
+<li>안정적인 30fps 프레임 레이트 유지</li>
+</ul>
+</li>
+<li>
+<p><strong>프레임 수 정확도: 100%</strong></p>
+<ul>
+<li>10초 캡처 시 목표 300프레임 정확히 저장</li>
+<li>모든 카메라에서 동일한 프레임 수 보장</li>
+</ul>
+</li>
+</ol>
+<h4 id="-성능-지표-요약">📈 성능 지표 요약 </h4>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>목표</th>
+<th>실제 결과</th>
+<th>평가</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>평균 PTS 차이</td>
+<td>&lt; 10ms</td>
+<td>0.03ms</td>
+<td>✅ 우수</td>
+</tr>
+<tr>
+<td>최대 PTS 차이</td>
+<td>&lt; 10ms</td>
+<td>0.19ms</td>
+<td>✅ 우수</td>
+</tr>
+<tr>
+<td>프레임 간격 오류율</td>
+<td>&lt; 1%</td>
+<td>0.00%</td>
+<td>✅ 우수</td>
+</tr>
+<tr>
+<td>프레임 수 정확도</td>
+<td>100%</td>
+<td>100%</td>
+<td>✅ 우수</td>
+</tr>
+</tbody>
+</table>
+<hr>
+
+      </div>
+      
+      
+    
+    
+    <script type="module">
+// TODO: If ZenUML gets integrated into mermaid in the future,
+//      we can remove the following lines.
+
+
+var MERMAID_CONFIG = ({"startOnLoad":false});
+if (typeof MERMAID_CONFIG !== 'undefined') {
+  MERMAID_CONFIG.startOnLoad = false
+  MERMAID_CONFIG.cloneCssStyles = false
+  MERMAID_CONFIG.theme = "default"
+}
+
+mermaid.initialize(MERMAID_CONFIG || {})
+if (typeof(window['Reveal']) !== 'undefined') {
+  function mermaidRevealHelper(event) {
+    var currentSlide = event.currentSlide
+    var diagrams = currentSlide.querySelectorAll('.mermaid')
+    for (var i = 0; i < diagrams.length; i++) {
+      var diagram = diagrams[i]
+      if (!diagram.hasAttribute('data-processed')) {
+        mermaid.init(null, diagram, ()=> {
+          Reveal.slide(event.indexh, event.indexv)
+        })
+      }
+    }
+  }
+  Reveal.addEventListener('slidetransitionend', mermaidRevealHelper)
+  Reveal.addEventListener('ready', mermaidRevealHelper)
+  await mermaid.run({
+    nodes: document.querySelectorAll('.mermaid')
+  })
+} else {
+  await mermaid.run({
+    nodes: document.querySelectorAll('.mermaid')
+  })
+}
+</script>
+    
+    
+    
+  
+    </body></html>

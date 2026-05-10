@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CCG3-8H All Cameras Demo
+Comment=CCG3-8H 모든 카메라 영상 동시 표시 (video0~video7)
+Exec=/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/bash/start_view_all_cameras.sh
+Icon=camera-web
+Terminal=true
+Categories=Video;AudioVideo;
+StartupNotify=true
+
+

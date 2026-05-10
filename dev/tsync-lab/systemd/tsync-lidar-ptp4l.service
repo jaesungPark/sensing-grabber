@@ -1,0 +1,19 @@
+# 설치: sudo cp ... /etc/systemd/system/ && sudo systemctl daemon-reload
+# 경로·NIC는 환경에 맞게 수정할 것.
+
+[Unit]
+Description=PTP master for LiDAR (enp8s0, TSYNC-2026-04)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/ptp4l -f /home/nx/works/sensing-grabber/dev/tsync-lab/conf/ptp4l-master.TSYNC-2026-04.conf -i enp8s0 -m
+# 정상 exit(0)로 내려가면 on-failure 만으로는 재기동되지 않음. 전용 PTP 머신에서
+# 의도치 않은 `systemctl stop` 이후에도 항상 켜 두려면 아래로 바꾸는 선택지 있음(관리자 stop 시에도 다시 뜸):
+# Restart=always
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

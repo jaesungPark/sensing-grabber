@@ -1,0 +1,1 @@
+savedcmd_/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma.o := ld -m elf_x86_64 -z noexecstack   -r -o /home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma.o @/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma.mod 

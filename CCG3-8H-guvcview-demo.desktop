@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CCG3-8H Camera guvcview Demo
+Comment=CCG3-8H 카메라 영상 확인
+Exec=/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/bash/start_guvcview.sh
+Icon=camera-web
+Terminal=true
+Categories=Video;AudioVideo;
+StartupNotify=true
+
+

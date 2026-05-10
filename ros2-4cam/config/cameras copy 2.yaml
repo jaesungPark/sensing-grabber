@@ -1,0 +1,53 @@
+/**:
+  ros__parameters:
+    cameras:
+      # Jetson: scale 시 GPU(nvvidconv). x86: OpenCV CPU 리사이즈 — 부하 줄이려면 scale_* 축소, fps는 그래버(예: 10Hz)에 맞춤.
+      # scale 480x384 = 캡처 1920x1536 대비 가로·세로 각 1/4(비율 유지).
+      0:
+        id: 0
+        device: "/dev/video0"
+        width: 1920
+        height: 1536  # ISX031 캡처 해상도. ROS 출력은 scale_*
+        fps: 10
+        namespace: "camera0"
+        camera_type: "ISX031"
+        gstreamer_pipeline: ""
+        scale_width: 480
+        scale_height: 384
+        use_opencv_capture: true
+      1:
+        id: 1
+        device: "/dev/video1"
+        width: 1920
+        height: 1536
+        fps: 10
+        namespace: "camera1"
+        camera_type: "ISX031"
+        gstreamer_pipeline: ""
+        scale_width: 480
+        scale_height: 384
+        use_opencv_capture: true
+      2:
+        id: 2
+        device: "/dev/video2"
+        width: 1920
+        height: 1536
+        fps: 10
+        namespace: "camera2"
+        camera_type: "ISX031"
+        gstreamer_pipeline: ""
+        scale_width: 480
+        scale_height: 384
+        use_opencv_capture: true
+      3:
+        id: 3
+        device: "/dev/video3"
+        width: 1920
+        height: 1536
+        fps: 10
+        namespace: "camera3"
+        camera_type: "ISX031"
+        gstreamer_pipeline: ""
+        scale_width: 480
+        scale_height: 384
+        use_opencv_capture: true

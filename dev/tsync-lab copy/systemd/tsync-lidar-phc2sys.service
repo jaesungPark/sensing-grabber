@@ -1,0 +1,14 @@
+[Unit]
+Description=Sync PHC to CLOCK_REALTIME (tsync-lab, enp8s0)
+After=network-online.target tsync-lidar-ptp4l.service
+Wants=network-online.target
+Requires=tsync-lidar-ptp4l.service
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/phc2sys -s enp8s0 -c CLOCK_REALTIME -w
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+# AI 모델 설정
+models:
+  default:
+    config_file: "config/deepstream_config.txt"
+    engine_file: "models/yolov5s.engine"
+    labels_file: "models/labels.txt"
+    input_width: 640
+    input_height: 640
+    num_classes: 80

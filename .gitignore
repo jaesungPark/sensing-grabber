@@ -1,0 +1,38 @@
+# Cursor IDE (개인·환경별 — 원격 저장소에 불필요)
+.cursor/
+
+# --- ROS 2 / Colcon (저장소 루트 또는 워크스페이스 내 빌드 결과) ---
+build/
+install/
+log/
+
+robosense_ws/build/
+robosense_ws/install/
+robosense_ws/log/
+
+ros2-4cam/ros2_ws/build/
+ros2-4cam/ros2_ws/install/
+ros2-4cam/ros2_ws/log/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.Python
+*.egg-info/
+.venv/
+venv/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# --- 큰 데이터 (GitHub 단일 파일 100MB 제한 — rosbag 등) ---
+*.db3
+*.mcap
+bags/
+
+# 카메라 녹화 등 대용량 미디어 (선택적 경로)
+CoaxCapture-CCG3-main/Driver/bash/recorded/*.avi

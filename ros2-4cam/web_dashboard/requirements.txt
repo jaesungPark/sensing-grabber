@@ -1,0 +1,4 @@
+flask>=2.0.0
+opencv-python>=4.5.0
+rclpy>=3.0.0
+cv-bridge>=3.0.0

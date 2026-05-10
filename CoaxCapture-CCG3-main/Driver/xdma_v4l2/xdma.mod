@@ -1,0 +1,10 @@
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/libxdma.o
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_cdev.o
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_ctrl.o
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_events.o
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_sgdma.o
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_xvc.o
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/cdev_bypass.o
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_mod.o
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_thread.o
+/home/nx/works/sensing-grabber/CoaxCapture-CCG3-main/Driver/xdma_v4l2/xdma_video.o
