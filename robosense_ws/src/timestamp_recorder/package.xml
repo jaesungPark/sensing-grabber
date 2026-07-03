@@ -3,14 +3,16 @@
 <package format="3">
   <name>timestamp_recorder</name>
   <version>0.0.1</version>
-  <description>Timestamp-only recorder for synchronization analysis</description>
+  <description>Timestamp-only recorder CSV; stamp_sync_forward publishes std_msgs/Header for lightweight bags</description>
   <maintainer email="user@example.com">User</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
+  <depend>builtin_interfaces</depend>
   <depend>rclcpp</depend>
   <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_lint_common</test_depend>

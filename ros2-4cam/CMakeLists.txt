@@ -79,7 +79,8 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "msg/Detection.msg"
   "msg/DetectionArray.msg"
   "msg/PerformanceMetrics.msg"
-  DEPENDENCIES std_msgs
+  "msg/SyncStatus.msg"
+  DEPENDENCIES std_msgs builtin_interfaces
 )
 
 # Get typesupport target for messages
@@ -91,6 +92,9 @@ add_executable(visualization_node src/visualization_node.cpp)
 
 # Executable - Performance Monitor
 add_executable(performance_monitor_node src/performance_monitor_node.cpp)
+
+# Executable - Fusion sync monitor (WBS §3 NO1)
+add_executable(fusion_sync_monitor_node src/fusion_sync_monitor_node.cpp)
 
 # Link libraries
 ament_target_dependencies(camera_publisher
@@ -155,12 +159,19 @@ ament_target_dependencies(performance_monitor_node
   std_msgs
 )
 
+ament_target_dependencies(fusion_sync_monitor_node
+  rclcpp
+  sensor_msgs
+  std_msgs
+)
+
 # Link message typesupport to executables that need it (after typesupport target is created)
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/deepstream_wrapper.cpp")
   target_link_libraries(deepstream_inference_node "${cpp_typesupport_target}")
 endif()
 target_link_libraries(visualization_node "${cpp_typesupport_target}")
 target_link_libraries(performance_monitor_node "${cpp_typesupport_target}")
+target_link_libraries(fusion_sync_monitor_node "${cpp_typesupport_target}")
 
 # Install
 set(INSTALL_TARGETS
@@ -168,6 +179,7 @@ set(INSTALL_TARGETS
   multi_camera_publisher
   visualization_node
   performance_monitor_node
+  fusion_sync_monitor_node
 )
 
 if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/src/deepstream_wrapper.cpp")
@@ -204,6 +216,14 @@ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/launch")
   install(DIRECTORY launch/
     DESTINATION share/${PROJECT_NAME}/launch
     FILES_MATCHING PATTERN "*.launch.py"
+  )
+endif()
+
+# RViz layouts (fusion preview)
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/rviz")
+  install(DIRECTORY rviz/
+    DESTINATION share/${PROJECT_NAME}/rviz
+    FILES_MATCHING PATTERN "*.rviz"
   )
 endif()
 

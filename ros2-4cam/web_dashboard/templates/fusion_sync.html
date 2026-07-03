@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fusion Sync — camera0 + Δt</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #121212;
+            color: #eee;
+            min-height: 100vh;
+        }
+        header {
+            padding: 1rem 1.5rem;
+            background: #1e1e1e;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header h1 { font-size: 1.25rem; font-weight: 600; }
+        .overall {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+        .overall.ok { background: #1b5e20; color: #a5d6a7; }
+        .overall.ng { background: #b71c1c; color: #ffcdd2; }
+        .overall.wait { background: #424242; color: #bdbdbd; }
+        main {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 1rem;
+            padding: 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        @media (max-width: 900px) {
+            main { grid-template-columns: 1fr; }
+        }
+        .video-wrap {
+            background: #000;
+            border-radius: 10px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .video-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .panel {
+            background: #1e1e1e;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .panel h2 {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: #90caf9;
+        }
+        .row {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 0.5rem;
+            padding: 0.75rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            background: #2a2a2a;
+            border-left: 4px solid #666;
+        }
+        .row.ok { border-left-color: #4caf50; }
+        .row.ng { border-left-color: #f44336; }
+        .row.skip { border-left-color: #757575; opacity: 0.85; }
+        .row-label { font-weight: 600; }
+        .row-detail { font-size: 0.85rem; color: #aaa; margin-top: 0.25rem; }
+        .badge {
+            align-self: start;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge.ok { background: #2e7d32; }
+        .badge.ng { background: #c62828; }
+        .badge.skip { background: #616161; }
+        .delta-box {
+            margin-top: 0.5rem;
+            padding: 0.75rem;
+            background: #252525;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .note { font-size: 0.8rem; color: #888; margin-top: 1rem; }
+        footer {
+            text-align: center;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Fusion Sync Monitor</h1>
+        <div id="overall" class="overall wait">WAITING</div>
+    </header>
+    <main>
+        <section class="video-wrap">
+            <img id="cam0" src="/video_feed/0" alt="camera0 MJPEG">
+        </section>
+        <section class="panel">
+            <h2>Sync Status (1 Hz)</h2>
+            <div id="row-camera" class="row">
+                <div>
+                    <div class="row-label">Camera</div>
+                    <div class="row-detail" id="detail-camera">—</div>
+                </div>
+                <span class="badge" id="badge-camera">—</span>
+            </div>
+            <div id="row-lidar" class="row">
+                <div>
+                    <div class="row-label">LiDAR</div>
+                    <div class="row-detail" id="detail-lidar">—</div>
+                </div>
+                <span class="badge" id="badge-lidar">—</span>
+            </div>
+            <div id="row-gps" class="row">
+                <div>
+                    <div class="row-label">GPS</div>
+                    <div class="row-detail" id="detail-gps">—</div>
+                </div>
+                <span class="badge" id="badge-gps">—</span>
+            </div>
+            <div id="row-sync" class="row">
+                <div>
+                    <div class="row-label">Δt vs baseline</div>
+                    <div class="row-detail" id="detail-sync">—</div>
+                </div>
+                <span class="badge" id="badge-sync">—</span>
+            </div>
+            <div class="delta-box" id="delta-raw">cam−lidar Δt: —</div>
+            <p class="note" id="note"></p>
+        </section>
+    </main>
+    <footer>poll /api/sync_status · MJPEG /video_feed/0</footer>
+    <script>
+        function setRow(id, ok, detail, skip) {
+            const row = document.getElementById('row-' + id);
+            const badge = document.getElementById('badge-' + id);
+            const detailEl = document.getElementById('detail-' + id);
+            detailEl.textContent = detail;
+            row.className = 'row';
+            if (skip) {
+                row.classList.add('skip');
+                badge.textContent = 'SKIP';
+                badge.className = 'badge skip';
+            } else if (ok) {
+                row.classList.add('ok');
+                badge.textContent = 'OK';
+                badge.className = 'badge ok';
+            } else {
+                row.classList.add('ng');
+                badge.textContent = 'NG';
+                badge.className = 'badge ng';
+            }
+        }
+
+        async function poll() {
+            try {
+                const r = await fetch('/api/sync_status');
+                const d = await r.json();
+                if (!d.available) {
+                    document.getElementById('overall').className = 'overall wait';
+                    document.getElementById('overall').textContent = 'NO DATA';
+                    return;
+                }
+                const overall = document.getElementById('overall');
+                if (d.overall_ok) {
+                    overall.className = 'overall ok';
+                    overall.textContent = 'PASS';
+                } else {
+                    overall.className = 'overall ng';
+                    overall.textContent = 'NG';
+                }
+                setRow('camera', d.camera_ok,
+                    `${d.camera_hz.toFixed(1)} Hz` + (d.camera_drop ? ' · drop' : ''), false);
+                setRow('lidar', d.lidar_ok,
+                    `${d.lidar_hz.toFixed(1)} Hz` + (d.lidar_drop ? ' · drop' : ''), false);
+                if (d.gps_skipped) {
+                    setRow('gps', true, 'indoor skip', true);
+                } else {
+                    setRow('gps', d.gps_ok, `${d.gps_hz.toFixed(1)} Hz · fix ${d.gps_fix_status}`, false);
+                }
+                setRow('sync', d.sync_ok,
+                    `Δ=${d.delta_vs_baseline_ms.toFixed(2)} ms (baseline ${d.baseline_delta_ms.toFixed(2)} ms)`, false);
+                document.getElementById('delta-raw').textContent =
+                    `cam−lidar Δt: ${d.cam_lidar_delta_ms.toFixed(2)} ms`;
+                document.getElementById('note').textContent = d.note || '';
+            } catch (e) {
+                document.getElementById('overall').className = 'overall ng';
+                document.getElementById('overall').textContent = 'API ERROR';
+            }
+        }
+        poll();
+        setInterval(poll, 1000);
+    </script>
+</body>
+</html>

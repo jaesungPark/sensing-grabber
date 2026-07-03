@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 
+import argparse
+import os
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
-from ros2_camera.msg import PerformanceMetrics, DetectionArray
+from ros2_camera.msg import PerformanceMetrics, DetectionArray, SyncStatus
 from rclpy.qos import QoSProfile, ReliabilityPolicy, DurabilityPolicy
 import cv2
 from cv_bridge import CvBridge
@@ -20,6 +22,7 @@ bridge = CvBridge()
 camera_images = {}
 performance_metrics = {}
 detection_data = {}
+sync_status_data = {'available': False}
 
 # cv2 없을 때 사용할 최소 JPEG (1x1 회색 픽셀)
 _MINIMAL_JPEG = (
@@ -29,17 +32,23 @@ _MINIMAL_JPEG = (
 
 
 class WebDashboardNode(Node):
-    def __init__(self):
+    def __init__(self, fusion_mode=False):
         super().__init__('web_dashboard_node')
         
         # 첫 프레임 로그 추적용
         self._first_frame_logged = {}
+        self.fusion_mode = fusion_mode
         
         # 파라미터 선언
-        self.declare_parameter('num_cameras', 4)
+        default_cameras = 1 if fusion_mode else 4
+        self.declare_parameter('num_cameras', default_cameras)
         self.declare_parameter('port', 8080)
+        self.declare_parameter('subscribe_sync_status', fusion_mode)
+        self.declare_parameter('camera0_image_topic', '/camera0/image_raw')
         
         num_cameras = self.get_parameter('num_cameras').value
+        subscribe_sync = self.get_parameter('subscribe_sync_status').value
+        camera0_topic = self.get_parameter('camera0_image_topic').value
         
         # QoS 설정 (BEST_EFFORT로 지연 최소화, 카메라와 동일하게)
         qos_profile = QoSProfile(
@@ -51,7 +60,10 @@ class WebDashboardNode(Node):
         # 각 카메라 이미지 구독 (multi_camera_publisher의 image_raw 사용, visualization 없으면 image_raw 사용)
         self.image_subs = []
         for i in range(num_cameras):
-            topic = f'/camera{i}/image_raw'
+            if fusion_mode and i == 0:
+                topic = camera0_topic
+            else:
+                topic = f'/camera{i}/image_raw'
             sub = self.create_subscription(
                 Image,
                 topic,
@@ -60,27 +72,65 @@ class WebDashboardNode(Node):
             )
             self.image_subs.append(sub)
         
-        # 성능 메트릭 구독
-        self.metrics_sub = self.create_subscription(
-            PerformanceMetrics,
-            '/performance/metrics',
-            self.metrics_callback,
-            qos_profile
-        )
-        
-        # 검출 데이터 구독
-        self.detection_subs = []
-        for i in range(num_cameras):
-            topic = f'/camera{i}/detections'
-            sub = self.create_subscription(
-                DetectionArray,
-                topic,
-                lambda msg, idx=i: self.detection_callback(msg, idx),
+        # 성능 메트릭 구독 (fusion 모드에서는 생략 가능)
+        if not fusion_mode:
+            self.metrics_sub = self.create_subscription(
+                PerformanceMetrics,
+                '/performance/metrics',
+                self.metrics_callback,
                 qos_profile
             )
-            self.detection_subs.append(sub)
         
-        self.get_logger().info('웹 대시보드 노드 시작됨')
+        # fusion sync status (WBS §3 NO2)
+        if subscribe_sync:
+            self.sync_sub = self.create_subscription(
+                SyncStatus,
+                '/fusion/sync_status',
+                self.sync_status_callback,
+                10
+            )
+        
+        # 검출 데이터 구독
+        if not fusion_mode:
+            self.detection_subs = []
+            for i in range(num_cameras):
+                topic = f'/camera{i}/detections'
+                sub = self.create_subscription(
+                    DetectionArray,
+                    topic,
+                    lambda msg, idx=i: self.detection_callback(msg, idx),
+                    qos_profile
+                )
+                self.detection_subs.append(sub)
+        else:
+            self.detection_subs = []
+        
+        self.get_logger().info(
+            f'웹 대시보드 노드 시작됨 (fusion_mode={fusion_mode}, cameras={num_cameras})')
+
+    def sync_status_callback(self, msg):
+        global sync_status_data
+        gps_skipped = bool(msg.gps_ok and msg.gps_hz == 0.0)
+        sync_status_data = {
+            'available': True,
+            'camera_hz': float(msg.camera_hz),
+            'lidar_hz': float(msg.lidar_hz),
+            'gps_hz': float(msg.gps_hz),
+            'cam_lidar_delta_ms': float(msg.cam_lidar_delta_ms),
+            'baseline_delta_ms': float(msg.baseline_delta_ms),
+            'delta_vs_baseline_ms': float(msg.delta_vs_baseline_ms),
+            'camera_ok': bool(msg.camera_ok),
+            'lidar_ok': bool(msg.lidar_ok),
+            'gps_ok': bool(msg.gps_ok),
+            'sync_ok': bool(msg.sync_ok),
+            'camera_drop': bool(msg.camera_drop),
+            'lidar_drop': bool(msg.lidar_drop),
+            'gps_fix_status': int(msg.gps_fix_status),
+            'note': str(msg.note).strip(),
+            'gps_skipped': gps_skipped and msg.gps_hz == 0.0,
+            'overall_ok': bool(msg.camera_ok and msg.lidar_ok and msg.sync_ok and msg.gps_ok),
+            'updated_at': time.time(),
+        }
 
     def image_callback(self, msg, camera_id):
         try:
@@ -213,6 +263,24 @@ def video_feed(camera_id):
                     mimetype='multipart/x-mixed-replace; boundary=frame')
 
 
+@app.route('/fusion')
+def fusion_sync_page():
+    return render_template('fusion_sync.html')
+
+
+@app.route('/api/sync_status')
+def get_sync_status():
+    data = dict(sync_status_data)
+    if not data.get('available'):
+        return jsonify({'available': False, 'overall_ok': False})
+    stale_sec = 3.0
+    if time.time() - data.get('updated_at', 0) > stale_sec:
+        data['available'] = True
+        data['overall_ok'] = False
+        data['note'] = (data.get('note') or '') + ' api_stale'
+    return jsonify(data)
+
+
 @app.route('/api/metrics')
 def get_metrics():
     # 디버깅: performance_metrics 상태 확인
@@ -229,8 +297,28 @@ def get_detections(camera_id):
 
 
 def main():
+    parser = argparse.ArgumentParser(description='ROS2 web dashboard')
+    parser.add_argument(
+        '--fusion-mode', action='store_true',
+        help='Fusion sync demo: 1 camera, /fusion page, sync_status sub')
+    parser.add_argument('--port', type=int, default=None)
+    parser.add_argument(
+        '--camera0-topic', default=None,
+        help='Fusion mode MJPEG topic (default /camera0/image_raw)')
+    args = parser.parse_args()
+    fusion_mode = args.fusion_mode or os.environ.get('FUSION_MODE', '') in ('1', 'true', 'yes')
+
     rclpy.init()
-    node = WebDashboardNode()
+    node = WebDashboardNode(fusion_mode=fusion_mode)
+    from rclpy.parameter import Parameter
+    params = []
+    if args.port is not None:
+        params.append(Parameter('port', Parameter.Type.INTEGER, args.port))
+    cam0 = args.camera0_topic or os.environ.get('CAMERA0_IMAGE_TOPIC')
+    if cam0:
+        params.append(Parameter('camera0_image_topic', Parameter.Type.STRING, cam0))
+    if params:
+        node.set_parameters(params)
     
     # 별도 스레드에서 ROS2 스핀 (shutdown은 main finally에서만 호출)
     def spin_ros():
@@ -288,8 +376,12 @@ def main():
                 return None
         local_ip = _local_ip()
         print(f"\n웹 대시보드 실행 중: http://127.0.0.1:{port}")
+        if fusion_mode:
+            print(f"Fusion sync UI: http://127.0.0.1:{port}/fusion")
         if local_ip:
             print(f"네트워크 접속: http://{local_ip}:{port}")
+            if fusion_mode:
+                print(f"Fusion sync UI: http://{local_ip}:{port}/fusion")
         else:
             print(f"네트워크 접속: ip addr 로 이 PC IP 확인 후 http://<IP>:{port}")
         app.run(host='0.0.0.0', port=port, debug=False, threaded=True, use_reloader=False)

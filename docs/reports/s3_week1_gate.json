@@ -1,0 +1,41 @@
+{
+  "wbs": "section3_week1",
+  "pass_verify_topics": true,
+  "pass_sync_status": true,
+  "pass_web_api": true,
+  "pass": true,
+  "verify_note": "verify_fusion_topics PASS",
+  "sync_note": "sync_status samples sync_ok>=1",
+  "web_note": "GET /api/sync_status available=true",
+  "samples": [
+    {
+      "sample": 1,
+      "camera_hz": "9.704659461975098",
+      "lidar_hz": "10.018242835998535",
+      "cam_lidar_delta_ms": "7.063792",
+      "sync_ok": "true",
+      "camera_ok": "true",
+      "lidar_ok": "true"
+    },
+    {
+      "sample": 2,
+      "camera_hz": "9.472357749938965",
+      "lidar_hz": "8.538124084472656",
+      "cam_lidar_delta_ms": "7.012461999999999",
+      "sync_ok": "true",
+      "camera_ok": "true",
+      "lidar_ok": "true"
+    },
+    {
+      "sample": 3,
+      "camera_hz": "9.239184379577637",
+      "lidar_hz": "9.804454803466797",
+      "cam_lidar_delta_ms": "6.9823319999999995",
+      "sync_ok": "true",
+      "camera_ok": "true",
+      "lidar_ok": "true"
+    }
+  ],
+  "sync_ok_count": 3,
+  "n": 3
+}

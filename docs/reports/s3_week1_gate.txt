@@ -1,0 +1,4 @@
+PASS=YES
+  verify_topics=YES — verify_fusion_topics PASS
+  sync_status=YES — sync_status samples sync_ok>=1
+  web_api=YES — GET /api/sync_status available=true
